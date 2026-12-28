@@ -1,6 +1,8 @@
-**/bin/
-**/obj/
+bin/
+obj/
 .vs/
 *.user
-*.suo
 publish/
+release/
+website/dist/
+website/node_modules/

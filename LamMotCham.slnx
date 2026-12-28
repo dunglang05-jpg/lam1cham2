@@ -5,4 +5,7 @@
     <Project Path="src/LamMotCham.Domain/LamMotCham.Domain.csproj" />
     <Project Path="src/LamMotCham.Infrastructure.Windows/LamMotCham.Infrastructure.Windows.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LamMotCham.Tests/LamMotCham.Tests.csproj" />
+  </Folder>
 </Solution>

@@ -1,23 +1,23 @@
-# Làm 1 Chạm
+# Làm 1 Chạm — Laptop Setup
+Ứng dụng Windows WPF .NET 10, tiếng Việt, portable x64. Bản 0.2.0 Preview.
 
-Ứng dụng desktop Windows WPF trên .NET 10 để hỗ trợ kỹ thuật viên chuẩn bị và bàn giao laptop theo checklist.
+## Chức năng
+- 13 phần mềm được chọn từ danh mục ID WinGet cố định; cài tuần tự và xác minh lại qua WinGet. Cần App Installer.
+- Thiết lập Windows cơ bản: múi giờ, đồng bộ, biểu tượng Desktop, extension, Explorer, Taskbar Win11, Office shortcut, Advertising ID, Balanced power.
+- Đọc thông tin thiết bị, dung lượng ổ, trạng thái BitLocker, tài khoản; đổi tên máy có xác nhận.
+- Quét xem trước ổ C/D; chỉ cho phép lập phương án khi có điều kiện xác minh. **Không ghi phân vùng trong bản preview**.
+- Quét/dọn file tạm cũ trong danh mục cho phép; không xóa dữ liệu cá nhân, không dọn Recycle Bin tự động.
+- Checklist 22 mục do kỹ thuật viên đánh dấu, lưu JSON và xuất CSV.
+- Nhật ký kết quả; các công cụ Windows Update, Windows Security, McAfee và tài khoản mở trang Cài đặt hoặc hướng dẫn.
+- Website Node.js thuần ở `website/` (Cloudflare Pages, EXE qua GitHub Release).
 
-## Phạm vi hiện tại
+## Chưa triển khai hoặc chưa mở
+Chia ổ C/D thực tế, gỡ McAfee tự động, quản lý BitLocker (chỉ đọc), thiết lập nâng cao phụ thuộc driver, tự cập nhật, quản lý tài khoản/giấy phép Pro. Không vô hiệu hóa bảo vệ hệ thống. Không kích hoạt Office hoặc phần mềm trái phép.
 
-- Đọc một số thông tin thiết bị từ Windows khi người dùng bấm nút.
-- Checklist bàn giao do kỹ thuật viên tự đánh dấu.
-- Lưu tiến độ checklist thành JSON trong `%LocalAppData%/LamMotCham/checklist.json`.
-- Không tự cài ứng dụng, cập nhật Windows hay thay đổi cấu hình máy.
-
-## Yêu cầu
-
-- Windows 10/11
-- .NET 10 SDK
-
-## Build
-
+## Build / kiểm thử
 ```powershell
+dotnet restore LamMotCham.slnx
 dotnet build LamMotCham.slnx -c Release
+dotnet run --project tests/LamMotCham.Tests -c Release
 ```
-
-Đây là bản mã nguồn được khôi phục lại từ phạm vi đã trao đổi trong chat; không phải bản phục hồi nguyên trạng từ ổ đĩa cũ.
+Workflow GitHub Actions build Windows, chạy kiểm tra logic không sửa máy, build website, sau đó tạo GitHub prerelease có EXE self-contained và SHA-256. Không có chứng thư ký số. Chỉ dùng bản thử nghiệm trên máy thử/VM trước khi bàn giao. Các kiểm tra cài thực tế, registry, nguồn điện, đổi tên và cleanup trên các bản Windows khác nhau còn cần QA.

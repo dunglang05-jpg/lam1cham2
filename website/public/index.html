@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Làm 1 Chạm - thiết lập laptop Windows nhanh"><meta name="color-scheme" content="dark"><title>Làm 1 Chạm · Một chạm, sẵn sàng bàn giao</title><style>html,body{margin:0;background:#080b16}</style></head><body>
+<style>
+#lc-premium{--night:#080b16;--paper:#f6f7fb;--ink:#182031;--accent:#6f66ff;--blue:#3b77ff;--muted:#9cabc5;--line:rgba(165,189,255,.15);font-family:Inter,Segoe UI,system-ui,sans-serif;box-sizing:border-box;width:100%;background:#090d19;color:#f7f8ff;position:relative;overflow:hidden;color-scheme:dark;font-size:14px;line-height:1.5}
+#lc-premium *{box-sizing:border-box}
+#lc-premium a{color:inherit;text-decoration:none}
+#lc-premium button{font:inherit}
+#lc-premium a:focus-visible,#lc-premium button:focus-visible{outline:2px solid #90c6ff;outline-offset:4px}
+#lc-premium .container{width:min(1110px,100%);margin:0 auto;padding:0 36px}
+#lc-premium .top{position:relative;z-index:5;background:#080b16;border-bottom:1px solid #ffffff0c}
+#lc-premium .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+#lc-premium .brand{display:inline-flex;align-items:center;gap:11px;white-space:nowrap}
+#lc-premium .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#b1b3ff 0%,#6b60ff 42%,#4453cb 100%);display:grid;place-items:center;box-shadow:0 5px 24px #7466ff40,inset 0 1px 1px #ffffff65;color:white;font-size:25px;font-weight:800}
+#lc-premium .logotype{font-weight:760;font-size:19px;letter-spacing:-.7px}
+#lc-premium .navlinks{display:flex;gap:25px;align-items:center;color:#adb7d0;font-size:13px;font-weight:550}
+#lc-premium .navlinks a:hover{color:#fff}
+#lc-premium .topdownload{border:1px solid #ffffff27;color:#fff;padding:10px 15px;border-radius:9px;background:#1c2235;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
+#lc-premium .topdownload:hover{background:#2a3150}
+#lc-premium .topdownload i{width:15px;height:15px}
+#lc-premium .hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:#080b16;padding:59px 0 0}
+#lc-premium .hero::before{content:"";position:absolute;z-index:-1;width:125%;height:100%;left:-12.5%;top:0;background:radial-gradient(ellipse at 50% 58%,#292165 0%,#18234b 22%,#11182e 42%,#080b16 66%);opacity:.95}
+#lc-premium .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent calc(100% - 1px),#8c82ff0d 1px),linear-gradient(transparent calc(100% - 1px),#8c82ff0d 1px);background-size:48px 48px;mask-image:linear-gradient(0deg,#0008,transparent 80%);pointer-events:none}
+#lc-premium .release-pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #8381ff38;border-radius:999px;padding:5px 13px;background:#25214288;color:#cbd0ff;font-size:11.5px;font-weight:650;letter-spacing:.55px}
+#lc-premium .release-pill b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#71e8bb;box-shadow:0 0 14px #71e8bb}
+#lc-premium .hero h1{font-size:clamp(40px,6.15vw,76px);line-height:1.04;letter-spacing:-3.7px;font-weight:780;margin:21px auto 14px;max-width:900px}
+#lc-premium .hero h1 span{display:inline-block;color:#99b3ff;background:linear-gradient(95deg,#8addff 0%,#b1b6ff 43%,#a192ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#lc-premium .hero p.intro{color:#aeb9d3;font-size:16px;line-height:1.8;max-width:665px;margin:0 auto 26px}
+#lc-premium .actionline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:11px}
+#lc-premium .download{white-space:nowrap;display:inline-flex;gap:11px;align-items:center;justify-content:center;border:1px solid #b4b1ff69;border-radius:12px;padding:14px 23px;background:linear-gradient(110deg,#7a65ff,#546cfb 93%);color:#fff;font-weight:690;font-size:14px;box-shadow:0 8px 30px #5e58ff4d,inset 0 1px 0 #ffffff42}
+#lc-premium .download:hover{filter:brightness(1.12)}
+#lc-premium .download i,#lc-premium .ghost i{width:18px;height:18px}
+#lc-premium .ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:12px;border:1px solid #ffffff20;background:#161b2c99;color:#e1e6f9;font-weight:600;font-size:14px}
+#lc-premium .ghost:hover{background:#242a42}
+#lc-premium .requirements{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;color:#96a4c2;font-size:12px;margin:14px 0 0}
+#lc-premium .requirements span{display:inline-flex;gap:6px;align-items:center}
+#lc-premium .requirements i{width:14px;height:14px;color:#9db1ed}
+#lc-premium .stage{position:relative;width:min(810px,100%);margin:37px auto 0;padding:0 11px 29px}
+#lc-premium .stage::before{content:"";position:absolute;z-index:-1;top:10%;bottom:8%;left:-12%;right:-12%;background:radial-gradient(ellipse,#716aff39,transparent 65%);filter:blur(24px)}
+#lc-premium .device-frame{position:relative;background:linear-gradient(145deg,#353b5b,#1a1e34 50%,#30375b);border:1px solid #8592d26b;box-shadow:0 28px 100px #000a,0 0 55px #7a74ff17,inset 0 1px 0 #ffffff2b;border-radius:14px;padding:8px;max-width:790px;margin:auto}
+#lc-premium .desktop{border-radius:9px;overflow:hidden;color:#dfe8ff;text-align:left;background:#101522;border:1px solid #ffffff12}
+#lc-premium .window-title{height:35px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:#111625;border-bottom:1px solid #ffffff12;font-size:10.5px;font-weight:700;color:#cbd4eb}
+#lc-premium .window-title span:first-child{display:flex;align-items:center;gap:7px}
+#lc-premium .winlogo{display:grid;place-items:center;background:#7469ff;color:#fff;width:18px;height:18px;border-radius:5px;font-size:13px}
+#lc-premium .window-controls{font-weight:500;letter-spacing:4px;color:#8793ae;font-size:12px}
+#lc-premium .app-shell{display:grid;grid-template-columns:126px minmax(0,1fr);min-height:339px}
+#lc-premium .app-sidebar{padding:18px 10px 11px;background:#111827;border-right:1px solid #ffffff0c}
+#lc-premium .app-sidebar strong{font-size:13px;font-weight:750;color:white;display:block;margin:0 5px 21px}
+#lc-premium .app-sidebar small{font-size:9px;letter-spacing:.4px;display:block;color:#9aa7c2;padding-left:5px;margin:15px 0 5px}
+#lc-premium .app-sidebar .navitem{display:flex;gap:7px;align-items:center;border-radius:6px;margin:3px 0;padding:8px 7px;color:#aeb9d0;font-size:11px;font-weight:550;white-space:nowrap}
+#lc-premium .app-sidebar .navitem i{width:13px;height:13px}
+#lc-premium .app-sidebar .selected{background:#36356c;color:#edecff}
+#lc-premium .app-main{padding:17px 16px 14px;background:#151d2d}
+#lc-premium .app-headline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#lc-premium .app-headline strong{font-size:17px;letter-spacing:-.4px;color:#f3f6ff}
+#lc-premium .app-headline small{color:#9eacc7;display:block;font-size:10px;margin-top:3px}
+#lc-premium .device-status{background:#1b3b37;border:1px solid #62d7ab32;color:#8fdfba;border-radius:999px;padding:5px 9px;font-size:10px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+#lc-premium .device-status i{width:12px;height:12px}
+#lc-premium .app-banner{position:relative;overflow:hidden;background:linear-gradient(110deg,#4038a6,#5363cd 70%,#6595e3);display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:87px;border-radius:8px;padding:14px 15px;isolation:isolate}
+#lc-premium .app-banner::before{content:"";position:absolute;z-index:-1;right:-18px;top:-60px;width:225px;height:225px;border:18px solid #f4f9ff16;border-radius:50%;box-shadow:0 0 0 25px #ffffff0b,0 0 0 53px #ffffff08}
+#lc-premium .app-banner strong{display:block;color:#fff;font-size:19px;line-height:1.18;margin:5px 0 4px;letter-spacing:-.4px}
+#lc-premium .app-banner span{font-size:10px;color:#d5deff}
+#lc-premium .app-banner .bigmark{font-size:42px;color:#e3e7ffcc;line-height:1;padding-right:5px}
+#lc-premium .app-banner .bigmark i{width:48px;height:48px}
+#lc-premium .app-columns{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-top:10px}
+#lc-premium .app-panel{background:#1d273a;border:1px solid #ffffff0c;border-radius:8px;padding:13px 12px;min-width:0}
+#lc-premium .app-panel h3{font-size:11.5px;margin:0 0 7px;line-height:1.2;color:#eef2ff;font-weight:650}
+#lc-premium .app-panel .subline{font-size:9.5px;color:#99a9c7;margin-bottom:8px}
+#lc-premium .app-row{display:flex;gap:6px;align-items:center;font-size:10px;color:#cbd6ec;margin-top:5px;min-width:0}
+#lc-premium .app-row .appico{display:grid;place-items:center;width:18px;height:18px;border-radius:5px;font-weight:800;font-size:9px;color:#fff;flex-shrink:0}
+#lc-premium .app-row .pkgname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#lc-premium .app-row .install{font-size:9.5px;color:#b5c3f5;border:1px solid #626eab44;background:#293959;padding:2px 7px;border-radius:4px}
+#lc-premium .appico.chrome{background:#3c9473}#lc-premium .appico.brave{background:#e96c37}#lc-premium .appico.zip{background:#4c5c7a}#lc-premium .appico.vlc{background:#e58a21}#lc-premium .appico.pdf{background:#805c2a}
+#lc-premium .device-table{display:grid;gap:8px;margin:8px 0 10px}
+#lc-premium .device-table div{display:flex;gap:5px;justify-content:space-between;font-size:10px;color:#9eadc9}
+#lc-premium .device-table b{color:#dce5fb;font-size:10px;font-weight:650;text-align:right}
+#lc-premium .app-checklabel{display:flex;gap:5px;justify-content:space-between;color:#b3c1dd;font-size:10px}
+#lc-premium .progress-track{height:6px;background:#53607e55;border-radius:999px;overflow:hidden;margin:7px 0 9px}
+#lc-premium .progress-track span{display:block;width:42%;height:100%;background:linear-gradient(90deg,#8c80ff,#8eaaff);border-radius:999px}
+#lc-premium .app-footerbtn{padding:5px 8px;color:#e5e4ff;background:#5950c5;border-radius:4px;text-align:center;font-weight:650;font-size:10px}
+#lc-premium .stage-tag{position:absolute;right:0;bottom:18px;background:#e8edff;color:#131d30;border:1px solid #f4f6ff;display:flex;gap:8px;align-items:center;padding:9px 13px;border-radius:11px;box-shadow:0 10px 32px #0005;text-align:left}
+#lc-premium .stage-tag .statusbox{width:32px;height:32px;background:#dbe3fb;border-radius:9px;display:grid;place-items:center;color:#5055b8}
+#lc-premium .stage-tag i{width:19px;height:19px}
+#lc-premium .stage-tag strong{display:block;font-size:11.5px;color:#1b2339;margin:0}
+#lc-premium .stage-tag small{font-size:10px;color:#52627f}
+#lc-premium .stage-caption{text-align:center;display:block;color:#98a5c7;font-size:11px;margin:13px 0 0}
+#lc-premium .toolsbar{background:#101522;border-top:1px solid #d4d9ff12;border-bottom:1px solid #d4d9ff12}
+#lc-premium .tools-inner{display:flex;justify-content:space-between;align-items:center;gap:21px;padding-top:21px;padding-bottom:21px;flex-wrap:wrap}
+#lc-premium .tools-inner .text{color:#b7c2da;font-size:12px;font-weight:650;white-space:nowrap}
+#lc-premium .tool-logos{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;color:#cbd2e4;font-weight:570;font-size:12px}
+#lc-premium .tool-logo{display:flex;gap:7px;align-items:center;white-space:nowrap}
+#lc-premium .tool-icon{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+#lc-premium .tool-icon.chrome{background:#419976}#lc-premium .tool-icon.brave{background:#e96c37}#lc-premium .tool-icon.zip{background:#687896}#lc-premium .tool-icon.vlc{background:#e79b26}#lc-premium .tool-icon.pdf{background:#9d7543}
+#lc-premium .capabilities{background:var(--paper);color:var(--ink);padding:56px 0 58px;text-align:left}
+#lc-premium .eyebrow{font-size:12px;color:#5e60d8;font-weight:720;letter-spacing:1.1px;text-transform:uppercase;margin:0 0 10px}
+#lc-premium .section-title{font-size:clamp(28px,4vw,42px);font-weight:760;letter-spacing:-1.6px;color:#181c2c;line-height:1.12;margin:0 0 10px}
+#lc-premium .section-desc{font-size:15px;color:#66728a;margin:0 0 29px;line-height:1.6}
+#lc-premium .bento{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+#lc-premium .big-feature{position:relative;overflow:hidden;background:linear-gradient(150deg,#f9f9ff,#ececff 80%);border:1px solid #e0e1f2;border-radius:19px;padding:25px 25px 22px;min-height:302px;display:flex;flex-direction:column;justify-content:space-between}
+#lc-premium .feature-small{border:1px solid #e0e2ef;background:white;border-radius:19px;padding:23px;display:flex;gap:17px;align-items:flex-start;min-height:139px}
+#lc-premium .small-features{display:grid;gap:15px}
+#lc-premium .feature-icon{width:44px;height:44px;border-radius:13px;background:#e8e8ff;color:#5656d9;display:grid;place-items:center;flex:0 0 44px}
+#lc-premium .feature-icon i{width:23px;height:23px}
+#lc-premium .big-feature h3,#lc-premium .feature-small h3{font-weight:730;letter-spacing:-.4px;margin:0 0 7px;color:#24283b;font-size:19px;line-height:1.25}
+#lc-premium .big-feature h3{font-size:26px;letter-spacing:-.8px;margin:10px 0 8px}
+#lc-premium .big-feature p,#lc-premium .feature-small p{font-size:13px;color:#657088;line-height:1.7;margin:0}
+#lc-premium .stack-preview{margin-top:20px;display:grid;gap:7px}
+#lc-premium .software-line{display:flex;align-items:center;gap:9px;border-radius:10px;border:1px solid #dddff1;background:#fff;padding:10px 12px;box-shadow:0 4px 15px #5662a00b}
+#lc-premium .software-line .tool-icon{width:27px;height:27px;border-radius:8px}
+#lc-premium .software-line b{font-size:12px;font-weight:700;color:#26314c;flex:1}
+#lc-premium .software-line span:last-child{font-size:11px;font-weight:600;color:#5864c3;background:#eef0ff;border-radius:5px;padding:4px 9px}
+#lc-premium .roadmap{padding:44px 0;background:#0e1424}
+#lc-premium .roadmap-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:32px;align-items:start}
+#lc-premium .roadmap h2{font-size:31px;line-height:1.2;letter-spacing:-1.1px;margin:9px 0 9px;font-weight:720}
+#lc-premium .roadmap p{color:#9baac8;font-size:13px;line-height:1.7;margin:0}
+#lc-premium .roadmap .eyebrow{color:#a2a3ff}
+#lc-premium .road-items{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#lc-premium .road-item{border:1px solid #ffffff14;background:#161f32;display:flex;gap:11px;padding:14px;border-radius:12px;align-items:flex-start}
+#lc-premium .road-item i{width:20px;height:20px;color:#b2b6ff;flex-shrink:0}
+#lc-premium .road-item b{font-size:12.5px;color:#e9edfb;font-weight:650;display:block}
+#lc-premium .road-item span{font-size:11px;color:#93a2c2;display:block;margin-top:5px}
+#lc-premium .callout{padding:39px 0;background:#080b16}
+#lc-premium .callout-inner{background:radial-gradient(ellipse at 100% 50%,#433b946b,#172143 49%,#121b31 75%);border:1px solid #6461bb4c;border-radius:19px;padding:29px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+#lc-premium .callout-inner h2{font-weight:730;font-size:25px;letter-spacing:-.7px;margin:0 0 5px;color:#fff;line-height:1.25}
+#lc-premium .callout-inner p{color:#b5c0dc;font-size:13px;margin:0}
+#lc-premium .footer{background:#080b16;border-top:1px solid #ffffff12;padding:19px 0;color:#8492ad}
+#lc-premium .foot-wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;font-size:11.5px}
+#lc-premium .foot-wrap a{color:#bfc9eb}
+#lc-premium .modal-layer{position:absolute;z-index:20;inset:0;background:#030711ba;display:flex;align-items:flex-start;justify-content:center;padding:110px 22px 22px}
+#lc-premium .modal-layer[hidden]{display:none}
+#lc-premium .modal{width:min(410px,100%);border:1px solid #7377ce66;background:#171e34;border-radius:18px;padding:27px;box-shadow:0 25px 65px #000a}
+#lc-premium .modal h2{font-size:23px;font-weight:730;margin:0 0 11px;color:#fff}
+#lc-premium .modal p{font-size:14px;color:#b9c3db;margin:0 0 21px;line-height:1.7}
+#lc-premium .modal button{width:100%}
+#lc-premium .icon-wrap i{width:18px;height:18px}
+@media(max-width:810px){#lc-premium .container{padding:0 25px}#lc-premium .navlinks{gap:15px}#lc-premium .hero h1{font-size:56px;letter-spacing:-2.8px}#lc-premium .hero{padding-top:46px}#lc-premium .tools-inner{justify-content:center}#lc-premium .stage{padding:0 4px 25px}}
+@media(max-width:650px){#lc-premium .container{padding:0 18px}#lc-premium .nav{height:63px;gap:12px}#lc-premium .navlinks{display:none}#lc-premium .logotype{font-size:17px}#lc-premium .mark{width:35px;height:35px;font-size:22px}#lc-premium .topdownload{font-size:11px;padding:9px 10px}#lc-premium .hero{padding-top:37px}#lc-premium .hero h1{font-size:43px;letter-spacing:-2px}#lc-premium .hero p.intro{font-size:14px;line-height:1.7}#lc-premium .download,#lc-premium .ghost{padding:12px 14px;font-size:12px}#lc-premium .requirements{font-size:11px;gap:9px}#lc-premium .stage{margin-top:24px;padding:0 0 24px}#lc-premium .device-frame{padding:4px;border-radius:10px}#lc-premium .desktop{border-radius:7px}#lc-premium .app-shell{grid-template-columns:86px minmax(0,1fr);min-height:300px}#lc-premium .app-sidebar{padding:11px 5px}#lc-premium .app-sidebar strong{font-size:10px;margin:0 2px 13px}#lc-premium .app-sidebar small{font-size:7px;padding-left:3px;margin:10px 0 4px}#lc-premium .app-sidebar .navitem{font-size:9px;padding:6px 4px;gap:4px}#lc-premium .app-sidebar .navitem i{width:10px;height:10px}#lc-premium .app-main{padding:10px 9px}#lc-premium .app-headline{margin-bottom:8px}#lc-premium .app-headline strong{font-size:13px}#lc-premium .app-headline small{font-size:8.5px}#lc-premium .device-status{font-size:8px;padding:3px 5px}#lc-premium .device-status i{width:9px;height:9px}#lc-premium .app-banner{padding:9px 9px;min-height:68px}#lc-premium .app-banner strong{font-size:14px}#lc-premium .app-banner span{font-size:8px}#lc-premium .app-banner .bigmark i{width:33px;height:33px}#lc-premium .app-columns{grid-template-columns:1.15fr .85fr;gap:5px;margin-top:6px}#lc-premium .app-panel{padding:9px 7px}#lc-premium .app-panel h3{font-size:9px}#lc-premium .app-panel .subline{font-size:8px}#lc-premium .app-row{font-size:8px;gap:3px}#lc-premium .app-row .appico{width:14px;height:14px;font-size:7px}#lc-premium .app-row .install{font-size:7.5px;padding:2px 4px}#lc-premium .device-table div,#lc-premium .device-table b,#lc-premium .app-checklabel,#lc-premium .app-footerbtn{font-size:8px}#lc-premium .stage-tag{display:none}#lc-premium .tool-logos{gap:12px;font-size:11px}#lc-premium .tools-inner{gap:13px;padding-top:14px;padding-bottom:15px}#lc-premium .tools-inner .text{font-size:11px}#lc-premium .capabilities{padding:38px 0}#lc-premium .bento{grid-template-columns:1fr}#lc-premium .big-feature{padding:20px;min-height:0}#lc-premium .feature-small{min-height:0;padding:18px}#lc-premium .roadmap{padding:34px 0}#lc-premium .roadmap-grid{grid-template-columns:1fr;gap:22px}#lc-premium .road-items{gap:8px}#lc-premium .road-item{padding:12px 10px;gap:7px}#lc-premium .road-item b{font-size:11px}#lc-premium .road-item span{font-size:10px}#lc-premium .callout{padding:28px 0}#lc-premium .callout-inner{flex-direction:column;align-items:flex-start;padding:22px}#lc-premium .callout-inner h2{font-size:22px}}
+@media(max-width:380px){#lc-premium .container{padding:0 13px}#lc-premium .hero h1{font-size:36px}#lc-premium .app-shell{grid-template-columns:74px minmax(0,1fr)}#lc-premium .app-sidebar .navitem{font-size:8px}#lc-premium .app-main{padding:8px 6px}#lc-premium .app-columns{grid-template-columns:1fr}#lc-premium .app-columns .app-panel:last-child{display:none}#lc-premium .app-banner .bigmark{display:none}#lc-premium .road-items{grid-template-columns:1fr}}
+
+/* Motion: transform + opacity only, with reduced-motion support. */
+#lc-premium [id]{scroll-margin-top:18px}
+#lc-premium .navlinks a{position:relative;transition:color .2s ease}
+#lc-premium .navlinks a.is-current{color:#fff}
+#lc-premium .navlinks a.is-current::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:2px;background:linear-gradient(90deg,#8ac8ff,#a19aff)}
+#lc-premium .download,#lc-premium .ghost,#lc-premium .topdownload{transition:filter .18s ease,transform .18s ease,background .18s ease}
+#lc-premium .download:hover,#lc-premium .ghost:hover,#lc-premium .topdownload:hover{transform:translateY(-2px)}
+#lc-premium .big-feature,#lc-premium .feature-small,#lc-premium .road-item{transition:transform .25s ease,box-shadow .25s ease}
+#lc-premium .big-feature:hover,#lc-premium .feature-small:hover,#lc-premium .road-item:hover{transform:translateY(-3px);box-shadow:0 12px 26px #20254c12}
+#lc-premium .lc-reveal-in{animation:lcRevealUp .64s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--lc-delay,0ms)}
+#lc-premium .stage.lc-reveal-in{animation-name:lcRevealStage;animation-duration:.78s}
+@keyframes lcRevealUp{from{opacity:.16;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lcRevealStage{from{opacity:.2;transform:translateY(23px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ #lc-premium .lc-reveal-in,#lc-premium .stage.lc-reveal-in{animation:none!important}
+ #lc-premium .download,#lc-premium .ghost,#lc-premium .topdownload,#lc-premium .big-feature,#lc-premium .feature-small,#lc-premium .road-item{transition:none!important;transform:none!important}
+}
+
+#lc-premium .site-icon{font-style:normal;display:inline-grid;place-items:center;font-weight:700;line-height:1}#lc-premium .feature-icon .site-icon{font-size:23px}#lc-premium .bigmark .site-icon{font-size:48px}
+</style>
+<div id="lc-premium">
+<header class="top">
+  <div class="container nav">
+    <a class="brand" href="#lc-home">
+      <div class="mark">ϟ</div><span class="logotype">Làm 1 Chạm<span style="color:#a8a2ff">.</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Điều hướng">
+      <a href="#lc-home">Tổng quan</a><a href="#lc-features">Tính năng</a><a href="#lc-roadmap">Lộ trình</a><a href="https://github.com/dunglang05-jpg/lam1cham2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <a class="topdownload cursor-interaction" href="/download"><i class="site-icon" aria-hidden="true">↓</i>Tải xuống</a>
+  </div>
+</header>
+<section class="hero" id="lc-home">
+  <div class="container">
+    <div class="release-pill"><b></b> V0.2.0 PREVIEW · WINDOWS</div>
+    <h1>Một chạm.<br><span>Sẵn sàng bàn giao.</span></h1>
+    <p class="intro">Một công cụ dành cho kỹ thuật viên laptop. Cài phần mềm thiết yếu, thiết lập Windows cơ bản và chuẩn hóa quy trình kiểm tra bàn giao trong cùng một ứng dụng.</p>
+    <div class="actionline">
+      <a class="download cursor-interaction" href="/download"><i class="site-icon" aria-hidden="true">↓</i>Tải Làm 1 Chạm</a>
+      <a href="#lc-features" class="ghost cursor-interaction">Khám phá tính năng <i class="site-icon" aria-hidden="true">↘</i></a>
+    </div>
+    <div class="requirements">
+      <span><i class="site-icon" aria-hidden="true">▣</i>Windows 10/11 x64</span>
+      <span><i class="site-icon" aria-hidden="true">▧</i>EXE portable</span>
+      <span><i class="site-icon" aria-hidden="true">✓</i>Miễn phí thử nghiệm</span>
+    </div>
+    <div class="stage">
+      <div class="device-frame" aria-label="Minh họa giao diện định hướng của phần mềm Làm 1 Chạm">
+        <div class="desktop">
+          <div class="window-title"><span><span class="winlogo">ϟ</span> Làm 1 Chạm · Laptop Setup</span><span class="window-controls">− □ ×</span></div>
+          <div class="app-shell">
+            <aside class="app-sidebar">
+              <strong>Làm 1 Chạm.</strong>
+              <small>THIẾT LẬP</small>
+              <div class="navitem selected"><i class="site-icon" aria-hidden="true">▦</i>Tổng quan</div>
+              <div class="navitem"><i class="site-icon" aria-hidden="true">▤</i>Phần mềm</div>
+              <small>KIỂM TRA</small>
+              <div class="navitem"><i class="site-icon" aria-hidden="true">✓</i>Bàn giao</div>
+              <div class="navitem"><i class="site-icon" aria-hidden="true">≡</i>Nhật ký</div>
+            </aside>
+            <div class="app-main">
+              <div class="app-headline"><div><strong>Tổng quan</strong><small>Chuẩn bị thiết bị mới</small></div><span class="device-status"><i class="site-icon" aria-hidden="true">✓</i>Sẵn sàng</span></div>
+              <div class="app-banner"><div><span>LÀM 1 CHẠM</span><strong>Chuẩn bị laptop mới</strong><span>Cài phần mềm · Kiểm tra · Bàn giao</span></div><div class="bigmark"><i class="site-icon" aria-hidden="true">ϟ</i></div></div>
+              <div class="app-columns">
+                <div class="app-panel"><h3>Phần mềm thiết yếu</h3><div class="subline">13 ứng dụng có trong danh mục</div>
+                  <div class="app-row"><span class="appico chrome">C</span><span class="pkgname">Google Chrome</span><span class="install">Cài</span></div>
+                  <div class="app-row"><span class="appico brave">B</span><span class="pkgname">Brave</span><span class="install">Cài</span></div>
+                  <div class="app-row"><span class="appico zip">7z</span><span class="pkgname">7-Zip</span><span class="install">Cài</span></div>
+                  <div class="app-row"><span class="appico vlc">V</span><span class="pkgname">VLC</span><span class="install">Cài</span></div>
+                  <div class="app-row"><span class="appico pdf">P</span><span class="pkgname">SumatraPDF</span><span class="install">Cài</span></div>
+                </div>
+                <div class="app-panel"><h3>Thông tin & checklist</h3><div class="subline">Thông tin máy minh họa</div>
+                  <div class="device-table"><div>Tên máy <b>LAPTOP</b></div><div>Windows <b>Windows 11</b></div><div>Kiến trúc <b>x64</b></div></div>
+                  <div class="app-checklabel"><span>Checklist</span><b>Đang kiểm tra</b></div><div class="progress-track"><span></span></div><div class="app-footerbtn">Lưu checklist</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-tag"><div class="statusbox"><i class="site-icon" aria-hidden="true">✓</i></div><div><strong>Kiểm tra bàn giao</strong><small>Theo dõi trong cùng ứng dụng</small></div></div>
+      <span class="stage-caption">Minh họa giao diện sản phẩm</span>
+    </div>
+  </div>
+</section>
+<section class="toolsbar">
+  <div class="container tools-inner"><div class="text">Một số ứng dụng trong danh mục</div>
+    <div class="tool-logos">
+      <span class="tool-logo"><span class="tool-icon chrome">C</span>Chrome</span><span class="tool-logo"><span class="tool-icon brave">B</span>Brave</span><span class="tool-logo"><span class="tool-icon zip">7z</span>7-Zip</span><span class="tool-logo"><span class="tool-icon vlc">V</span>VLC</span><span class="tool-logo"><span class="tool-icon pdf">P</span>SumatraPDF</span>
+    </div>
+  </div>
+</section>
+<section class="capabilities" id="lc-features">
+  <div class="container">
+    <div class="eyebrow">Tính năng hiện có</div>
+    <h2 class="section-title">Tất cả bắt đầu từ một nơi.</h2>
+    <p class="section-desc">Những thao tác thường ngày của kỹ thuật viên, được đưa vào một quy trình rõ ràng.</p>
+    <div class="bento">
+      <article class="big-feature">
+        <div>
+          <div class="feature-icon"><i class="site-icon" aria-hidden="true">▦</i></div>
+          <h3>Cài phần mềm nhanh hơn</h3>
+          <p>Chọn trong danh mục 13 ứng dụng, xác nhận và cài theo hàng đợi qua Windows Package Manager. Không cần mang USB chứa bộ cài.</p>
+        </div>
+        <div class="stack-preview" aria-label="Minh họa danh sách phần mềm">
+          <div class="software-line"><span class="tool-icon chrome">C</span><b>Google Chrome</b><span>Cài đặt</span></div>
+          <div class="software-line"><span class="tool-icon brave">B</span><b>Brave Browser</b><span>Cài đặt</span></div>
+          <div class="software-line"><span class="tool-icon zip">7z</span><b>7-Zip</b><span>Cài đặt</span></div>
+        </div>
+      </article>
+      <div class="small-features">
+        <article class="feature-small"><div class="feature-icon"><i class="site-icon" aria-hidden="true">▣</i></div><div><h3>Hiểu rõ thiết bị</h3><p>Đọc thông tin máy, áp dụng các thiết lập Windows cơ bản và xem trước phương án chia ổ C/D.</p></div></article>
+        <article class="feature-small"><div class="feature-icon"><i class="site-icon" aria-hidden="true">✓</i></div><div><h3>Bàn giao chuẩn hơn</h3><p>Quét file tạm có kiểm soát, đánh dấu 22 mục kiểm tra bàn giao và xuất checklist CSV.</p></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="roadmap" id="lc-roadmap"><div class="container roadmap-grid">
+  <div><div class="eyebrow">Lộ trình nâng cấp</div><h2>Hướng đến phiên bản Pro.</h2><p>Đang lên kế hoạch phát triển. Những chức năng này chưa khả dụng trong bản thử nghiệm hiện tại.</p></div>
+  <div class="road-items">
+    <div class="road-item"><i class="site-icon" aria-hidden="true">▤</i><div><b>Chia ổ C/D thực tế</b><span>Đang khóa thao tác ghi, chờ kiểm thử VM.</span></div></div>
+    <div class="road-item"><i class="site-icon" aria-hidden="true">≡</i><div><b>Tối ưu nâng cao</b><span>Thêm lựa chọn phụ thuộc phiên bản Windows.</span></div></div>
+    <div class="road-item"><i class="site-icon" aria-hidden="true">✦</i><div><b>Cập nhật tự động</b><span>Phát hành mô-đun và xác minh bản mới.</span></div></div>
+    <div class="road-item"><i class="site-icon" aria-hidden="true">ϟ</i><div><b>Tài khoản Pro</b><span>Profile, giấy phép và quản trị.</span></div></div>
+  </div>
+</div></section>
+<section class="callout"><div class="container"><div class="callout-inner"><div><h2>Chuẩn bị laptop theo cách của bạn.</h2><p>Windows x64 · Bản thử nghiệm miễn phí · Không cần USB</p></div><a class="download cursor-interaction" href="/download"><i class="site-icon" aria-hidden="true">↓</i>Tải bản thử nghiệm</a></div></div></section>
+<footer class="footer"><div class="container foot-wrap"><span>© Làm 1 Chạm · Công cụ dành cho kỹ thuật viên</span><span>v0.2.0 Preview · <a href="/checksum">SHA-256</a> · EXE chưa ký số</span><a href="https://github.com/dunglang05-jpg/lam1cham2" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+</div>
+
+<script>
+(function(){
+ const root=document.getElementById('lc-premium');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ // Smooth section navigation; preserve accessibility and avoid moving focus unnecessarily.
+ const navLinks=Array.from(root.querySelectorAll('a[href^="#lc-"]'));
+ navLinks.forEach(link=>link.addEventListener('click',event=>{
+   const id=link.getAttribute('href').slice(1);
+   const destination=document.getElementById(id);
+   if(!destination || !root.contains(destination))return;
+   event.preventDefault();
+   destination.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'start'});
+   root.querySelectorAll('.navlinks a[href^="#lc-"]').forEach(item=>{
+     const active=item.getAttribute('href')==='#'+id;
+     item.classList.toggle('is-current',active);
+     if(active)item.setAttribute('aria-current','location');else item.removeAttribute('aria-current');
+   });
+ }));
+ // Reveal only when each group enters the viewport. Content stays visible without JavaScript.
+ if(!('IntersectionObserver' in window) || reduced.matches)return;
+ const revealTargets=[
+   ...root.querySelectorAll('.stage,.tools-inner,.capabilities .eyebrow,.section-title,.section-desc,.big-feature,.feature-small,.roadmap-grid>div:first-child,.road-item,.callout-inner')
+ ];
+ revealTargets.forEach((element,index)=>{
+   element.style.setProperty('--lc-delay',String(element.matches('.feature-small,.road-item')?(index%3)*65:0)+'ms');
+ });
+ const revealObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){
+       entry.target.classList.add('lc-reveal-in');
+       revealObserver.unobserve(entry.target);
+     }
+   });
+ },{threshold:.13});
+ revealTargets.forEach(element=>revealObserver.observe(element));
+ const sections=Array.from(root.querySelectorAll('#lc-home,#lc-features,#lc-roadmap'));
+ const activeEntries=new Map();
+ const navObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>activeEntries.set(entry.target,entry.intersectionRatio));
+   let best=sections.reduce((a,b)=>(activeEntries.get(b)||0)>(activeEntries.get(a)||0)?b:a,sections[0]);
+   if(!best||!(activeEntries.get(best)>0))return;
+   root.querySelectorAll('.navlinks a[href^="#lc-"]').forEach(link=>{
+     const active=link.getAttribute('href')==='#'+best.id;
+     link.classList.toggle('is-current',active);
+     if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+   });
+ },{threshold:[0,.1,.25,.45,.6]});
+ sections.forEach(section=>navObserver.observe(section));
+})();
+</script>
+
+</body></html>

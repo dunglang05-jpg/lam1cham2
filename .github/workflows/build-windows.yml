@@ -16,25 +16,71 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-
-      - name: Restore solution
+      - name: Restore
         run: dotnet restore LamMotCham.slnx
-
-      - name: Build Release
+      - name: Build
         run: dotnet build LamMotCham.slnx --configuration Release --no-restore
-
-      - name: Publish standalone Windows x64 executable
+      - name: Run pure logic checks (no system modifications)
+        run: dotnet run --project tests/LamMotCham.Tests/LamMotCham.Tests.csproj --configuration Release --no-build
+      - name: Publish standalone x64 EXE
         run: dotnet publish src/LamMotCham.App/LamMotCham.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish/win-x64
-
+      - name: Prepare executable and SHA-256
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path release -Force | Out-Null
+          Copy-Item publish/win-x64/LamMotCham.exe release/LamMotCham.exe
+          $file = Get-Item release/LamMotCham.exe
+          if ($file.Length -lt 1000000) { throw "Unexpected single-file executable size" }
+          $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  LamMotCham.exe" | Set-Content -Encoding ascii release/LamMotCham.exe.sha256
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: LamMotCham-win-x64
-          path: publish/win-x64/
+          path: release/
           if-no-files-found: error
           retention-days: 14
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build static website
+        working-directory: website
+        run: npm run build
+      - name: Check output
+        run: |
+          test -s website/dist/index.html
+          test -s website/dist/_redirects
+          test -s website/dist/_headers
+  release:
+    needs: [build, website]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: LamMotCham-win-x64
+          path: release
+      - name: Create preview release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v0.2.0-preview
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Preview tag already published. Bump the version for subsequent releases."
+            exit 0
+          fi
+          (cd release && sha256sum -c LamMotCham.exe.sha256)
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Làm 1 Chạm v0.2.0 Preview" --notes "Bản thử nghiệm Windows x64. 13 gói WinGet, thiết lập an toàn, quét file tạm, checklist 22 mục, xem trước phân vùng. Không tự ghi phân vùng, tắt bảo mật, kích hoạt Office hay tự gỡ McAfee. EXE chưa ký số; xác minh SHA-256 và kiểm thử trên máy thử nghiệm trước khi dùng cho khách hàng." release/LamMotCham.exe release/LamMotCham.exe.sha256
