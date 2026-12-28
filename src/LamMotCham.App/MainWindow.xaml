@@ -53,7 +53,7 @@
         <Style x:Key="IconTile" TargetType="Border">
             <Setter Property="Width" Value="43"/><Setter Property="Height" Value="43"/><Setter Property="CornerRadius" Value="13"/><Setter Property="VerticalAlignment" Value="Top"/>
         </Style>
-        <Style x:Key="MetricNumber" TargetType="TextBlock"><Setter Property="FontSize" Value="31"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Margin" Value="0,10,0,2"/></Style>
+        <Style x:Key="MetricNumber" TargetType="TextBlock"><Setter Property="FontSize" Value="29"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Margin" Value="0,0,0,2"/></Style>
         <Style x:Key="MetricLabel" TargetType="TextBlock"><Setter Property="Foreground" Value="#64748B"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,0,0,10"/></Style>
         <Style TargetType="CheckBox">
             <Setter Property="Foreground" Value="#24364C"/><Setter Property="FontSize" Value="14"/><Setter Property="Cursor" Value="Hand"/>
@@ -97,7 +97,7 @@
                 <ControlTemplate TargetType="ListBoxItem">
                     <Border x:Name="navBorder" Background="Transparent" CornerRadius="10" Padding="{TemplateBinding Padding}">
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                            <Border x:Name="activeRail" Visibility="Collapsed" Background="#9EABFF" CornerRadius="2" Margin="-11,-1,0,-1"/>
+                            <Border x:Name="activeRail" Visibility="Collapsed" Background="#9EABFF" Width="3" HorizontalAlignment="Left" CornerRadius="2" Margin="-7,-1,0,-1"/>
                             <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
                         </Grid>
                     </Border>
@@ -116,7 +116,7 @@
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabControl"><ContentPresenter ContentSource="SelectedContent"/></ControlTemplate></Setter.Value></Setter>
         </Style>
     </Window.Resources>
-    <Grid>
+    <Grid Background="#F3F6FB">
         <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         <Border Padding="17,24">
             <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.8,1"><GradientStop Color="#101B36" Offset="0"/><GradientStop Color="#162B51" Offset="1"/></LinearGradientBrush></Border.Background>
@@ -137,7 +137,7 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal"><Ellipse Width="8" Height="8" Fill="#54D6B4" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="Làm 1 Chạm · Preview" Foreground="White" FontSize="12" FontWeight="SemiBold"/></StackPanel>
                         <TextBlock x:Name="AdminStatus" Text="Đang kiểm tra quyền..." Foreground="#B7D4FA" FontSize="12" Margin="0,9,0,5"/>
-                        <TextBlock Text="Phiên bản 0.3.0" Foreground="#9FB1CF" FontSize="11"/>
+                        <TextBlock Text="Phiên bản 0.3.1" Foreground="#9FB1CF" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <ListBox x:Name="Navigation" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource NavItemStyle}" SelectionChanged="Navigation_Changed"
@@ -166,7 +166,7 @@
             <TabControl x:Name="Pages" Grid.Row="1" Style="{StaticResource PagesStyle}" SelectedIndex="0">
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="25,22,25,22">
-                        <Border CornerRadius="19" Padding="24,22" Margin="0,0,0,17" ClipToBounds="True">
+                        <Border CornerRadius="19" Padding="23,18" Margin="0,0,0,14" ClipToBounds="True">
                             <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#26358C" Offset="0"/><GradientStop Color="#4059D8" Offset="0.52"/><GradientStop Color="#677CF3" Offset="1"/></LinearGradientBrush></Border.Background>
                             <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="175"/></Grid.ColumnDefinitions>
@@ -174,8 +174,8 @@
                                     <Border Background="#36FFFFFF" CornerRadius="6" Padding="9,5" HorizontalAlignment="Left" Margin="0,0,0,10">
                                         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE73E;" Style="{StaticResource Glyph}" FontSize="12" Foreground="#E4FFF6" Margin="0,0,6,0"/><TextBlock Text="QUY TRÌNH THIẾT LẬP" Foreground="White" FontSize="10" FontWeight="SemiBold"/></StackPanel>
                                     </Border>
-                                    <TextBlock Text="Một chạm, sẵn sàng sử dụng." Foreground="White" FontSize="29" FontWeight="Bold"/>
-                                    <TextBlock Text="Cài ứng dụng, tối ưu Windows và kiểm tra bàn giao theo từng bước." Foreground="#E1E8FF" FontSize="14" Margin="0,8,0,16"/>
+                                    <TextBlock Text="Một chạm, sẵn sàng sử dụng." Foreground="White" FontSize="27" FontWeight="Bold"/>
+                                    <TextBlock Text="Cài ứng dụng, tối ưu Windows và kiểm tra bàn giao theo từng bước." Foreground="#E1E8FF" FontSize="14" Margin="0,6,0,12"/>
                                     <WrapPanel>
                                         <Button x:Name="RunAllButton" Background="White" Foreground="#354AC9" Click="RunAll_Click">
                                             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE768;" Style="{StaticResource Glyph}" Foreground="#354AC9" FontSize="14" Margin="0,0,8,0"/><TextBlock Text="Bắt đầu thiết lập" Foreground="#354AC9"/></StackPanel>
@@ -183,35 +183,32 @@
                                         <Button x:Name="StopButton" Content="Dừng sau tác vụ hiện tại" Background="#3749A5" BorderBrush="#7590FF" Click="Stop_Click" IsEnabled="False"/>
                                     </WrapPanel>
                                 </StackPanel>
-                                <Grid Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="155" Height="145">
-                                    <Ellipse Width="143" Height="143" Stroke="#35FFFFFF" StrokeThickness="1"/>
-                                    <Ellipse Width="118" Height="118" Stroke="#54FFFFFF" StrokeThickness="1"/>
-                                    <Border Width="91" Height="91" CornerRadius="26" Background="#28FFFFFF" BorderBrush="#70FFFFFF" BorderThickness="1">
-                                        <TextBlock Text="&#xE7F4;" Style="{StaticResource Glyph}" FontSize="51" Foreground="White"/>
+                                <Grid Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="140" Height="128">
+                                    <Ellipse Width="126" Height="126" Stroke="#35FFFFFF" StrokeThickness="1"/>
+                                    <Ellipse Width="104" Height="104" Stroke="#54FFFFFF" StrokeThickness="1"/>
+                                    <Border Width="80" Height="80" CornerRadius="26" Background="#28FFFFFF" BorderBrush="#70FFFFFF" BorderThickness="1">
+                                        <TextBlock Text="&#xE7F4;" Style="{StaticResource Glyph}" FontSize="43" Foreground="White"/>
                                     </Border>
                                 </Grid>
                             </Grid>
                         </Border>
                         <Grid Margin="0,0,0,17"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                             <Border Style="{StaticResource Card}" Margin="0,0,8,0"><StackPanel>
-                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="#EAEAFF"><TextBlock Text="&#xE71D;" Style="{StaticResource Glyph}" Foreground="#5B50DD"/></Border>
-                                <TextBlock x:Name="SummaryPackages" Text="0" Style="{StaticResource MetricNumber}" Foreground="#4F46CF"/><TextBlock Text="Phần mềm đã chọn" Style="{StaticResource MetricLabel}"/>
+                                <DockPanel Margin="0,0,0,10"><Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Margin="0,0,11,0" DockPanel.Dock="Left" Background="#EAEAFF"><TextBlock Text="&#xE71D;" Style="{StaticResource Glyph}" Foreground="#5B50DD"/></Border><StackPanel><TextBlock x:Name="SummaryPackages" Text="0" Style="{StaticResource MetricNumber}" Foreground="#4F46CF"/><TextBlock Text="Phần mềm đã chọn" Style="{StaticResource MetricLabel}" Margin="0"/></StackPanel></DockPanel>
                                 <ProgressBar x:Name="OverviewPackageProgress" Height="7" Foreground="#6558E4"/>
                             </StackPanel></Border>
                             <Border Grid.Column="1" Style="{StaticResource Card}" Margin="5,0"><StackPanel>
-                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="#DEF2FF"><TextBlock Text="&#xE713;" Style="{StaticResource Glyph}" Foreground="#147DB2"/></Border>
-                                <TextBlock x:Name="SummaryOperations" Text="0" Style="{StaticResource MetricNumber}" Foreground="#147DB2"/><TextBlock Text="Thiết lập Windows" Style="{StaticResource MetricLabel}"/>
+                                <DockPanel Margin="0,0,0,10"><Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Margin="0,0,11,0" DockPanel.Dock="Left" Background="#DEF2FF"><TextBlock Text="&#xE713;" Style="{StaticResource Glyph}" Foreground="#147DB2"/></Border><StackPanel><TextBlock x:Name="SummaryOperations" Text="0" Style="{StaticResource MetricNumber}" Foreground="#147DB2"/><TextBlock Text="Thiết lập Windows" Style="{StaticResource MetricLabel}" Margin="0"/></StackPanel></DockPanel>
                                 <ProgressBar x:Name="OverviewOperationProgress" Height="7" Foreground="#188CB8"/>
                             </StackPanel></Border>
                             <Border Grid.Column="2" Style="{StaticResource Card}" Margin="8,0,0,0"><StackPanel>
-                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="#DCF8EF"><TextBlock Text="&#xE9D5;" Style="{StaticResource Glyph}" Foreground="#138260"/></Border>
-                                <TextBlock x:Name="SummaryChecks" Text="0/22" Style="{StaticResource MetricNumber}" Foreground="#138260"/><TextBlock Text="Mục bàn giao đạt" Style="{StaticResource MetricLabel}"/>
+                                <DockPanel Margin="0,0,0,10"><Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Margin="0,0,11,0" DockPanel.Dock="Left" Background="#DCF8EF"><TextBlock Text="&#xE9D5;" Style="{StaticResource Glyph}" Foreground="#138260"/></Border><StackPanel><TextBlock x:Name="SummaryChecks" Text="0/22" Style="{StaticResource MetricNumber}" Foreground="#138260"/><TextBlock Text="Mục bàn giao đạt" Style="{StaticResource MetricLabel}" Margin="0"/></StackPanel></DockPanel>
                                 <ProgressBar x:Name="OverviewCheckProgress" Height="7" Foreground="#17A47B"/>
                             </StackPanel></Border>
                         </Grid>
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
-                                <DockPanel Margin="0,0,0,16">
+                                <DockPanel Margin="0,0,0,10">
                                     <Border Style="{StaticResource IconTile}" Background="#EEF0FF" DockPanel.Dock="Left" Margin="0,0,12,0"><TextBlock Text="&#xE9D9;" Style="{StaticResource Glyph}" Foreground="#4659DD"/></Border>
                                     <Border DockPanel.Dock="Right" Background="#EEF0FF" CornerRadius="7" Padding="10,6" VerticalAlignment="Top"><TextBlock x:Name="RunPhaseText" Text="Sẵn sàng" Foreground="#4659DD" FontWeight="SemiBold" FontSize="12"/></Border>
                                     <StackPanel VerticalAlignment="Center"><TextBlock Text="Tiến trình thiết lập" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="RunCurrentTask" Text="Chọn Bắt đầu thiết lập để chạy hàng đợi" Foreground="#64748B" FontSize="12" Margin="0,3,0,0"/></StackPanel>
@@ -220,12 +217,12 @@
                                     <TextBlock x:Name="RunPercent" DockPanel.Dock="Right" Text="0%" FontSize="26" FontWeight="Bold" Foreground="#4659DD" VerticalAlignment="Center"/>
                                     <TextBlock x:Name="RunProgressText" Text="Chưa bắt đầu" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                 </DockPanel>
-                                <ProgressBar x:Name="RunProgress" Minimum="0" Maximum="100" Height="13" Value="0" Foreground="#4659DD" Margin="0,0,0,16"/>
+                                <ProgressBar x:Name="RunProgress" Minimum="0" Maximum="100" Height="13" Value="0" Foreground="#4659DD" Margin="0,0,0,12"/>
                                 <UniformGrid Columns="4" Margin="0,0,0,4">
-                                    <Border Background="#E5F8F0" CornerRadius="9" Padding="10" Margin="0,0,5,0"><StackPanel><TextBlock x:Name="RunSuccess" Text="0" FontWeight="Bold" FontSize="19" Foreground="#137E58"/><TextBlock Text="Thành công" Foreground="#137E58" FontSize="11"/></StackPanel></Border>
-                                    <Border Background="#FFF0F0" CornerRadius="9" Padding="10" Margin="5,0"><StackPanel><TextBlock x:Name="RunError" Text="0" FontWeight="Bold" FontSize="19" Foreground="#B34449"/><TextBlock Text="Lỗi" Foreground="#B34449" FontSize="11"/></StackPanel></Border>
-                                    <Border Background="#EAF0F8" CornerRadius="9" Padding="10" Margin="5,0"><StackPanel><TextBlock x:Name="RunSkipped" Text="0" FontWeight="Bold" FontSize="19" Foreground="#526883"/><TextBlock Text="Bỏ qua" Foreground="#526883" FontSize="11"/></StackPanel></Border>
-                                    <Border Background="#FFF3DA" CornerRadius="9" Padding="10" Margin="5,0,0,0"><StackPanel><TextBlock x:Name="RunReview" Text="0" FontWeight="Bold" FontSize="19" Foreground="#925A13"/><TextBlock Text="Cần kiểm tra" Foreground="#925A13" FontSize="11"/></StackPanel></Border>
+                                    <Border Background="#E5F8F0" CornerRadius="9" Padding="8" Margin="0,0,5,0"><StackPanel><TextBlock x:Name="RunSuccess" Text="0" FontWeight="Bold" FontSize="19" Foreground="#137E58"/><TextBlock Text="Thành công" Foreground="#137E58" FontSize="11"/></StackPanel></Border>
+                                    <Border Background="#FFF0F0" CornerRadius="9" Padding="8" Margin="5,0"><StackPanel><TextBlock x:Name="RunError" Text="0" FontWeight="Bold" FontSize="19" Foreground="#B34449"/><TextBlock Text="Lỗi" Foreground="#B34449" FontSize="11"/></StackPanel></Border>
+                                    <Border Background="#EAF0F8" CornerRadius="9" Padding="8" Margin="5,0"><StackPanel><TextBlock x:Name="RunSkipped" Text="0" FontWeight="Bold" FontSize="19" Foreground="#526883"/><TextBlock Text="Bỏ qua" Foreground="#526883" FontSize="11"/></StackPanel></Border>
+                                    <Border Background="#FFF3DA" CornerRadius="9" Padding="8" Margin="5,0,0,0"><StackPanel><TextBlock x:Name="RunReview" Text="0" FontWeight="Bold" FontSize="19" Foreground="#925A13"/><TextBlock Text="Cần kiểm tra" Foreground="#925A13" FontSize="11"/></StackPanel></Border>
                                 </UniformGrid>
                                 <TextBlock Text="Tiến trình theo số tác vụ đã xử lý; không ngắt cưỡng bức trình cài." Style="{StaticResource MutedText}" Margin="0,10,0,0"/>
                             </StackPanel>
@@ -256,7 +253,7 @@
                 </TabItem>
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
-                        <TextBlock Text="Tối ưu Windows" Style="{StaticResource PageHeading}"/><TextBlock Text="Thiết lập có thể chạy lại. Các mục nhạy cảm được mở qua Cài đặt Windows thay vì tắt bảo mật." Style="{StaticResource MutedText}"/>
+                        <TextBlock Text="Thiết lập có thể chạy lại. Các mục nhạy cảm được mở qua Cài đặt Windows thay vì tắt bảo mật." Style="{StaticResource MutedText}"/>
                         <Border Style="{StaticResource Card}"><StackPanel><DockPanel><Button x:Name="ApplyOperationsButton" Content="Áp dụng mục đã chọn" Click="ApplyOperations_Click" DockPanel.Dock="Right"/><TextBlock Text="Cấu hình an toàn" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel><ProgressBar x:Name="OperationSelectionProgress" Margin="0,9,0,10" Foreground="#188CB8"/><StackPanel x:Name="OperationsPanel"/></StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Cập nhật, hiển thị và bảo mật" Style="{StaticResource SubHeading}"/><TextBlock Text="Các tính năng phụ thuộc Windows, driver hoặc có rủi ro bảo mật được thực hiện thủ công có kiểm soát." Style="{StaticResource MutedText}"/><WrapPanel>
                             <Button Content="Windows Update" Tag="ms-settings:windowsupdate" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}"/>
@@ -272,7 +269,7 @@
                 </TabItem>
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
-                        <TextBlock Text="Ổ đĩa &amp; tài khoản" Style="{StaticResource PageHeading}"/>
+                        
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Dung lượng ổ đĩa" Style="{StaticResource SubHeading}"/><TextBlock x:Name="VolumesText" Text="Chưa đọc dung lượng ổ." Margin="0,0,0,10" FontSize="14"/><StackPanel x:Name="VolumePanel" Margin="0,0,0,12"/><Button x:Name="ReadDiskButton" Content="Đọc ổ đĩa / BitLocker" Click="ReadDisk_Click" HorizontalAlignment="Left"/><TextBlock x:Name="BitLockerText" Text="BitLocker: chưa kiểm tra" FontWeight="SemiBold"/><Button Content="Quản lý khóa khôi phục" Tag="https://account.microsoft.com/devices/recoverykey" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,10,0,0"/></StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Chia ổ C/D • xem trước" Style="{StaticResource SubHeading}"/><TextBlock Text="Bản thử nghiệm chỉ kiểm tra và tính phương án. Chưa cho phép ghi phân vùng cho đến khi kiểm thử VM hoàn tất. Không tự tắt BitLocker." Style="{StaticResource MutedText}"/><TextBlock Text="Dung lượng ổ D mới (GiB)" FontWeight="SemiBold"/><TextBox x:Name="PartitionInput" Text="100" Width="150" HorizontalAlignment="Left"/><Button x:Name="PreviewDiskButton" Content="Xem trước phân vùng" Click="PreviewDisk_Click" HorizontalAlignment="Left"/><TextBlock x:Name="PartitionPreview" Text="Chưa có phương án." Foreground="#35548D" FontSize="14"/><Grid x:Name="PartitionVisual" Margin="0,15,0,0" Height="37" Visibility="Collapsed"><Grid.ColumnDefinitions><ColumnDefinition x:Name="PreviewCColumn"/><ColumnDefinition x:Name="PreviewDColumn"/></Grid.ColumnDefinitions><Border Background="#4659DD" CornerRadius="8,0,0,8"><TextBlock Text="C:" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><Border Grid.Column="1" Background="#19A58B" CornerRadius="0,8,8,0"><TextBlock Text="D:" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border></Grid></StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Tài khoản Windows" Style="{StaticResource SubHeading}"/><TextBlock x:Name="AccountText" Text="Đang đọc..." Margin="0,0,0,12"/><Button Content="Quản lý tài khoản" Tag="ms-settings:accounts" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"/><TextBlock Text="Tên máy mới (tối đa 15 ký tự)" FontWeight="SemiBold"/><TextBox x:Name="ComputerNameInput" Width="250" HorizontalAlignment="Left"/><Button x:Name="RenameButton" Content="Đổi tên máy" Click="Rename_Click" HorizontalAlignment="Left"/><TextBlock Text="Cần quyền quản trị và khởi động lại để hoàn tất. Không tự khởi động lại máy." Style="{StaticResource MutedText}"/></StackPanel></Border>
@@ -280,21 +277,21 @@
                 </TabItem>
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
-                        <TextBlock Text="Dọn dẹp &amp; hiệu năng" Style="{StaticResource PageHeading}"/><TextBlock Text="Chỉ các thư mục cho phép, tệp không thay đổi trong 24 giờ và không đi theo liên kết thư mục. Không xóa dữ liệu cá nhân." Style="{StaticResource MutedText}"/>
+                        <TextBlock Text="Chỉ các thư mục cho phép, tệp không thay đổi trong 24 giờ và không đi theo liên kết thư mục. Không xóa dữ liệu cá nhân." Style="{StaticResource MutedText}"/>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock x:Name="CleanupTotal" Text="Chưa quét dung lượng" FontSize="22" FontWeight="SemiBold" Foreground="#2868E8" Margin="0,0,0,15"/><StackPanel x:Name="CleanupPanel"/><WrapPanel><Button x:Name="ScanCleanupButton" Content="Quét dung lượng" Click="ScanCleanup_Click"/><Button x:Name="CleanButton" Content="Dọn mục đã chọn" Click="Clean_Click" Style="{StaticResource SecondaryButton}"/></WrapPanel><TextBlock x:Name="CleanupText" Text="Thùng rác: chỉ mở để người dùng tự kiểm tra và dọn." Style="{StaticResource MutedText}"/><Button Content="Mở Recycle Bin" Click="RecycleBin_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"/></StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Hiệu năng" Style="{StaticResource SubHeading}"/><Button Content="Mở ứng dụng khởi động" Tag="ms-settings:startupapps" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"/><Button Content="Mở tùy chọn nguồn &amp; pin" Tag="ms-settings:powersleep" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
                 </TabItem>
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
-                        <TextBlock Text="Kiểm tra &amp; bàn giao" Style="{StaticResource PageHeading}"/><TextBlock Text="Kỹ thuật viên đánh dấu thủ công sau khi trực tiếp kiểm tra. Không tự kết luận phần cứng đạt." Style="{StaticResource MutedText}"/>
+                        <TextBlock Text="Kỹ thuật viên đánh dấu thủ công sau khi trực tiếp kiểm tra. Không tự kết luận phần cứng đạt." Style="{StaticResource MutedText}"/>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock x:Name="ChecklistProgressText" Text="0 / 22 mục đạt" FontSize="23" FontWeight="SemiBold" Foreground="#2868E8"/><ProgressBar x:Name="ChecklistProgress" Height="13" Margin="0,12,0,15" Minimum="0" Maximum="100" Foreground="#17A47B"/><WrapPanel><Button x:Name="SaveChecklistButton" Content="Lưu checklist" Click="SaveChecklist_Click"/><Button Content="Xuất CSV" Style="{StaticResource SecondaryButton}" Click="ExportChecklist_Click"/></WrapPanel><StackPanel x:Name="ChecklistPanel"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
                 </TabItem>
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
-                        <TextBlock Text="Mô-đun &amp; cập nhật" Style="{StaticResource PageHeading}"/>
-                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Ứng dụng v0.3.0 • thử nghiệm" Style="{StaticResource SubHeading}"/><TextBlock Text="Tải phiên bản mới từ GitHub Releases. Bản này chưa tự cập nhật hoặc tự chạy tệp tải về." Style="{StaticResource MutedText}"/><WrapPanel><Button Content="Kiểm tra bản phát hành" Tag="https://github.com/dunglang05-jpg/lam1cham2/releases" Click="OpenLink_Click"/><Button Content="Mở mã nguồn" Tag="https://github.com/dunglang05-jpg/lam1cham2" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}"/><Button Content="Mở thư mục nhật ký" Click="OpenLogs_Click" Style="{StaticResource SecondaryButton}"/></WrapPanel></StackPanel></Border>
+                        
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Ứng dụng v0.3.1 • thử nghiệm" Style="{StaticResource SubHeading}"/><TextBlock Text="Tải phiên bản mới từ GitHub Releases. Bản này chưa tự cập nhật hoặc tự chạy tệp tải về." Style="{StaticResource MutedText}"/><WrapPanel><Button Content="Kiểm tra bản phát hành" Tag="https://github.com/dunglang05-jpg/lam1cham2/releases" Click="OpenLink_Click"/><Button Content="Mở mã nguồn" Tag="https://github.com/dunglang05-jpg/lam1cham2" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}"/><Button Content="Mở thư mục nhật ký" Click="OpenLogs_Click" Style="{StaticResource SecondaryButton}"/></WrapPanel></StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Trạng thái mô-đun" Style="{StaticResource SubHeading}"/><UniformGrid x:Name="ModulesPanel" Columns="2" Margin="0,0,0,12"/><TextBlock Text="Chưa mở: ghi phân vùng, tự gỡ McAfee, tự cập nhật ứng dụng, tài khoản và cấp phép Pro." Foreground="#A06412"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
                 </TabItem>

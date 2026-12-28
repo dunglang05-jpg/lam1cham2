@@ -57,7 +57,7 @@ public partial class MainWindow : Window
         foreach (var p in WingetInstaller.Catalog)
         {
             var icon = PackageIcon(p.Id);
-            var row = CreateChoice(p.Name, p.Category + " · " + p.Description, p.DefaultSelected, "Chưa kiểm tra", icon.Glyph, icon.Foreground, icon.Background);
+            var row = CreateChoice(p.Name, p.Category + " · " + p.Description, p.DefaultSelected, "Chưa kiểm tra", icon.Glyph, icon.Foreground, icon.Background, true);
             _packages.Add((p,row.Check,row.State));
             row.Check.Checked += (_, _) => UpdateSummary();
             row.Check.Unchecked += (_, _) => UpdateSummary();
@@ -146,15 +146,16 @@ public partial class MainWindow : Window
         _ => "\uE9D5"
     };
 
-    private static (Border Root, CheckBox Check, TextBlock State) CreateChoice(string title,string description,bool selected,string state,string glyph,string color,string pale)
+    private static (Border Root, CheckBox Check, TextBlock State) CreateChoice(string title,string description,bool selected,string state,string glyph,string color,string pale,bool tileLayout=false)
     {
         Grid grid = new();
         grid.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
         grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
         grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
-        grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        if(tileLayout)grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        else grid.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
         var tile=IconTile(glyph,color,pale);
-        Grid.SetRowSpan(tile,2);
+        if(tileLayout)Grid.SetRowSpan(tile,2);
         grid.Children.Add(tile);
         StackPanel content=new();
         content.Children.Add(new TextBlock{Text=title,FontSize=14,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap});
@@ -186,7 +187,8 @@ public partial class MainWindow : Window
         }
         status.Style=statusStyle;
         var badge=new Border{Child=status,Style=badgeStyle,CornerRadius=new CornerRadius(6),Padding=new Thickness(8,4,8,4),HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(31,9,0,0)};
-        Grid.SetRow(badge,1); Grid.SetColumn(badge,1);
+        if(tileLayout){Grid.SetRow(badge,1);Grid.SetColumn(badge,1);}
+        else {Grid.SetColumn(badge,2);badge.Margin=new Thickness(14,0,0,0);badge.VerticalAlignment=VerticalAlignment.Center;badge.MaxWidth=145;}
         grid.Children.Add(badge);
         var cardStyle=new Style(typeof(Border));
         cardStyle.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#F9FBFE")));
@@ -195,7 +197,7 @@ public partial class MainWindow : Window
         selectTrigger.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#FFFFFF")));
         selectTrigger.Setters.Add(new Setter(Border.BorderBrushProperty,Brush("#AFBAFA")));
         cardStyle.Triggers.Add(selectTrigger);
-        return (new Border{Child=grid,Style=cardStyle,CornerRadius=new CornerRadius(12),Padding=new Thickness(12),Margin=new Thickness(4,4,4,5),BorderThickness=new Thickness(1)},check,status);
+        return (new Border{Child=grid,Style=cardStyle,CornerRadius=new CornerRadius(12),Padding=new Thickness(12),Margin=new Thickness(4,3,4,4),BorderThickness=new Thickness(1)},check,status);
     }
 
     private void BuildModules()

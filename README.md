@@ -1,5 +1,5 @@
 # Làm 1 Chạm — Laptop Setup
-Ứng dụng Windows WPF .NET 10, tiếng Việt, portable x64. Bản 0.3.0 Preview.
+Ứng dụng Windows WPF .NET 10, tiếng Việt, portable x64. Bản 0.3.1 Preview.
 
 Giao diện: bảng điều khiển màu xanh navy/indigo, icon Segoe MDL2 Assets, các thẻ ứng dụng và chức năng, tiến trình theo số tác vụ xử lý, trạng thái kết quả, thanh dung lượng đọc từ ổ và checklist cập nhật theo lựa chọn. Không thêm runtime giao diện bên ngoài.
 

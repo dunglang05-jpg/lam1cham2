@@ -86,10 +86,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          tag=v0.3.0-preview
+          tag=v0.3.1-preview
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Preview tag already published. Bump the version for subsequent releases."
             exit 0
           fi
           (cd release && sha256sum -c LamMotCham.exe.sha256)
-          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Làm 1 Chạm v0.3.0 Preview" --notes "Bản thử nghiệm Windows x64 với giao diện Premium, icon và tiến trình theo kết quả thực. 13 gói WinGet, thiết lập an toàn, quét file tạm, checklist 22 mục, xem trước phân vùng. Không tự ghi phân vùng, tắt bảo mật, kích hoạt Office hay tự gỡ McAfee. EXE chưa ký số; xác minh SHA-256 và kiểm thử trên máy thử nghiệm trước khi dùng cho khách hàng." release/LamMotCham.exe release/LamMotCham.exe.sha256
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Làm 1 Chạm v0.3.1 Preview" --notes "Bản thử nghiệm Windows x64 với giao diện Premium, icon và tiến trình theo kết quả thực. 13 gói WinGet, thiết lập an toàn, quét file tạm, checklist 22 mục, xem trước phân vùng. Không tự ghi phân vùng, tắt bảo mật, kích hoạt Office hay tự gỡ McAfee. EXE chưa ký số; xác minh SHA-256 và kiểm thử trên máy thử nghiệm trước khi dùng cho khách hàng." release/LamMotCham.exe release/LamMotCham.exe.sha256
