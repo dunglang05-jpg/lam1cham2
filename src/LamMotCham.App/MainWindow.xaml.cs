@@ -4,6 +4,8 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Automation;
 using System.Windows.Media;
 using Microsoft.Win32;
 using LamMotCham.Application;
@@ -36,6 +38,7 @@ public partial class MainWindow : Window
         AdminButton.IsEnabled = !_admin;
         if (_admin) AdminButton.Content = "Đang có quyền quản trị";
         BuildPanels();
+        BuildModules();
         Navigation.SelectedIndex = 0;
         UpdateSummary();
         ShowDevice(_deviceInfo.Capture());
@@ -53,7 +56,8 @@ public partial class MainWindow : Window
     {
         foreach (var p in WingetInstaller.Catalog)
         {
-            var row = CreateChoice(p.Name, p.Category + " · " + p.Description, p.DefaultSelected, "Chưa kiểm tra");
+            var icon = PackageIcon(p.Id);
+            var row = CreateChoice(p.Name, p.Category + " · " + p.Description, p.DefaultSelected, "Chưa kiểm tra", icon.Glyph, icon.Foreground, icon.Background);
             _packages.Add((p,row.Check,row.State));
             row.Check.Checked += (_, _) => UpdateSummary();
             row.Check.Unchecked += (_, _) => UpdateSummary();
@@ -61,7 +65,7 @@ public partial class MainWindow : Window
         }
         foreach (var op in WindowsOperations.Catalog)
         {
-            var row = CreateChoice(op.Title, op.Description + (op.RequiresAdmin ? " · Cần quyền quản trị" : ""),op.DefaultSelected,"Sẵn sàng");
+            var row = CreateChoice(op.Title, op.Description + (op.RequiresAdmin ? " · Cần quyền quản trị" : ""),op.DefaultSelected,"Sẵn sàng", OperationIcon(op.Id), "#177FAF", "#E2F3FC");
             _operations.Add((op,row.Check,row.State));
             row.Check.Checked += (_, _) => UpdateSummary();
             row.Check.Unchecked += (_, _) => UpdateSummary();
@@ -69,7 +73,7 @@ public partial class MainWindow : Window
         }
         foreach (var item in CleanupService.Catalog)
         {
-            var row=CreateChoice(item.Title,item.NeedsAdmin?"Cần quyền quản trị · tệp tạm hơn 24 giờ":"Tệp tạm hơn 24 giờ",item.Id=="user-temp","Chưa quét");
+            var row=CreateChoice(item.Title,item.NeedsAdmin?"Cần quyền quản trị · tệp tạm hơn 24 giờ":"Tệp tạm hơn 24 giờ",item.Id=="user-temp","Chưa quét", "\uE74D", "#087E68", "#E1F8F0");
             _cleanupItems.Add((item,row.Check,row.State));
             CleanupPanel.Children.Add(row.Root);
         }
@@ -78,26 +82,142 @@ public partial class MainWindow : Window
         {
             if (i==0 || i==10) ChecklistPanel.Children.Add(new TextBlock{Text=i==0?"HỆ THỐNG":"PHẦN CỨNG & BÀN GIAO",FontWeight=FontWeights.SemiBold,Foreground=new SolidColorBrush(Color.FromRgb(55,102,178)),Margin=new Thickness(0,15,0,8)});
             i++;
-            var row=CreateChoice(item.Title,item.Detail,false,"");
+            var row=CreateChoice(item.Title,item.Detail,false,"Chưa kiểm tra", ChecklistIcon(item.Id), "#138260", "#E4F8F0");
             _checks.Add((item,row.Check));
-            row.Check.Checked += (_, _) => UpdateSummary();
-            row.Check.Unchecked += (_, _) => UpdateSummary();
+            row.Check.Checked += (_, _) => { row.State.Text = "Đạt"; UpdateSummary(); };
+            row.Check.Unchecked += (_, _) => { row.State.Text = "Chưa kiểm tra"; UpdateSummary(); };
             ChecklistPanel.Children.Add(row.Root);
         }
     }
 
-    private static (Border Root, CheckBox Check, TextBlock State) CreateChoice(string title,string description,bool selected,string state)
+    private static SolidColorBrush Brush(string hex) => new((Color)ColorConverter.ConvertFromString(hex));
+
+    private static TextBlock Glyph(string glyph, string color, double size=20) => new()
+    {
+        Text=glyph, FontFamily=new FontFamily("Segoe MDL2 Assets"), FontSize=size,
+        Foreground=Brush(color), HorizontalAlignment=HorizontalAlignment.Center,
+        VerticalAlignment=VerticalAlignment.Center, TextWrapping=TextWrapping.NoWrap
+    };
+
+    private static Border IconTile(string glyph,string color,string background) => new()
+    {
+        Child=Glyph(glyph,color), Background=Brush(background), Width=42, Height=42,
+        CornerRadius=new CornerRadius(12), VerticalAlignment=VerticalAlignment.Top,
+        Margin=new Thickness(0,0,12,0)
+    };
+
+    private static (string Glyph,string Foreground,string Background) PackageIcon(string id) => id switch
+    {
+        "Google.Chrome" => ("\uE774","#158763","#E2F8EC"),
+        "Brave.Brave" => ("\uEA18","#C06420","#FFF0DE"),
+        "Foxit.FoxitReader" => ("\uE8A5","#BE672B","#FFF0E4"),
+        "Adobe.Acrobat.Reader.64-bit" => ("\uE8A5","#B34449","#FCEBE7"),
+        "SumatraPDF.SumatraPDF" => ("\uE8A5","#98641B","#FFF2DE"),
+        "UniKey.UniKey" => ("\uE765","#5B50DD","#EAEAFF"),
+        "RARLab.WinRAR" => ("\uE7B8","#7A4AA5","#F0EAFF"),
+        "7zip.7zip" => ("\uE7B8","#087F76","#DDF7F1"),
+        "VideoLAN.VLC" => ("\uE768","#C06420","#FFF0DE"),
+        "CodecGuide.K-LiteCodecPack.Standard" => ("\uE768","#5B50DD","#EAEAFF"),
+        "Zoom.Zoom" => ("\uE722","#2373B8","#E1F0FF"),
+        "VNGCorp.Zalo" => ("\uE715","#177FAF","#E2F3FC"),
+        _ => ("\uE7F4","#6551B8","#F0EAFF")
+    };
+
+    private static string OperationIcon(string id) => id switch
+    {
+        "timezone" or "timesync" => "\uE823",
+        "desktop" => "\uE7F4",
+        "extensions" or "explorer" => "\uE8B7",
+        "taskbar" => "\uE71D",
+        "office-shortcuts" => "\uE8A5",
+        "ads" => "\uEA18",
+        "power" => "\uE7E8",
+        _ => "\uE713"
+    };
+
+    private static string ChecklistIcon(string id) => id switch
+    {
+        "wifi" => "\uE701", "bluetooth" => "\uE702",
+        "battery" => "\uE850", "speaker" => "\uE767",
+        "mic" => "\uE720", "webcam" => "\uE722",
+        "keyboard" => "\uE765", "storage" => "\uEDA2",
+        "screen" or "touchpad" => "\uE7F4",
+        "security" or "firewall" or "bitlocker" => "\uEA18",
+        _ => "\uE9D5"
+    };
+
+    private static (Border Root, CheckBox Check, TextBlock State) CreateChoice(string title,string description,bool selected,string state,string glyph,string color,string pale)
     {
         Grid grid = new();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1,GridUnitType.Star) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width=GridLength.Auto });
-        StackPanel content = new();
-        content.Children.Add(new TextBlock {Text=title,FontSize=14,FontWeight=FontWeights.SemiBold});
-        content.Children.Add(new TextBlock {Text=description,FontSize=12,Foreground=new SolidColorBrush(Color.FromRgb(101,118,140)),Margin=new Thickness(0,4,10,0),TextWrapping=TextWrapping.Wrap});
-        CheckBox check = new(){Content=content,IsChecked=selected,Margin=new Thickness(0,0,8,0),VerticalContentAlignment=VerticalAlignment.Center};
-        TextBlock status=new(){Text=state,Foreground=new SolidColorBrush(Color.FromRgb(69,103,156)),FontSize=12,MaxWidth=200,VerticalAlignment=VerticalAlignment.Center,TextWrapping=TextWrapping.Wrap};
-        Grid.SetColumn(status,1);grid.Children.Add(check);grid.Children.Add(status);
-        return (new Border{Child=grid,Padding=new Thickness(0,12,0,12),BorderBrush=new SolidColorBrush(Color.FromRgb(229,235,245)),BorderThickness=new Thickness(0,0,0,1)},check,status);
+        grid.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
+        grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
+        grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        var tile=IconTile(glyph,color,pale);
+        Grid.SetRowSpan(tile,2);
+        grid.Children.Add(tile);
+        StackPanel content=new();
+        content.Children.Add(new TextBlock{Text=title,FontSize=14,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap});
+        content.Children.Add(new TextBlock{Text=description,FontSize=12,Foreground=Brush("#64748B"),Margin=new Thickness(0,5,0,0),TextWrapping=TextWrapping.Wrap});
+        CheckBox check=new(){Content=content,IsChecked=selected,Margin=new Thickness(0),VerticalContentAlignment=VerticalAlignment.Center,HorizontalContentAlignment=HorizontalAlignment.Stretch};
+        AutomationProperties.SetName(check,title);
+        Grid.SetColumn(check,1);
+        grid.Children.Add(check);
+        TextBlock status=new(){Text=state,FontSize=11,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap,VerticalAlignment=VerticalAlignment.Center};
+        var statusStyle=new Style(typeof(TextBlock));
+        statusStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty,Brush("#5C708B")));
+        var badgeStyle=new Style(typeof(Border));
+        badgeStyle.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#EAF0F7")));
+        foreach (var group in new[]{
+            (Texts:new[]{"Thành công","Đã cài","Đạt"},Ink:"#137E58",Fill:"#E1F6EB"),
+            (Texts:new[]{"Lỗi"},Ink:"#B34449",Fill:"#FDEAEA"),
+            (Texts:new[]{"Cần kiểm tra","Không kiểm tra được","Cần quyền quản trị"},Ink:"#925A13",Fill:"#FFF3DA"),
+            (Texts:new[]{"Đang xử lý"},Ink:"#4659DD",Fill:"#EDF0FF")})
+        {
+            foreach (var label in group.Texts)
+            {
+                var textTrigger=new DataTrigger{Binding=new Binding(nameof(TextBlock.Text)){Source=status},Value=label};
+                textTrigger.Setters.Add(new Setter(TextBlock.ForegroundProperty,Brush(group.Ink)));
+                statusStyle.Triggers.Add(textTrigger);
+                var backgroundTrigger=new DataTrigger{Binding=new Binding(nameof(TextBlock.Text)){Source=status},Value=label};
+                backgroundTrigger.Setters.Add(new Setter(Border.BackgroundProperty,Brush(group.Fill)));
+                badgeStyle.Triggers.Add(backgroundTrigger);
+            }
+        }
+        status.Style=statusStyle;
+        var badge=new Border{Child=status,Style=badgeStyle,CornerRadius=new CornerRadius(6),Padding=new Thickness(8,4,8,4),HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(31,9,0,0)};
+        Grid.SetRow(badge,1); Grid.SetColumn(badge,1);
+        grid.Children.Add(badge);
+        var cardStyle=new Style(typeof(Border));
+        cardStyle.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#F9FBFE")));
+        cardStyle.Setters.Add(new Setter(Border.BorderBrushProperty,Brush("#E0E7F1")));
+        var selectTrigger=new DataTrigger{Binding=new Binding(nameof(CheckBox.IsChecked)){Source=check},Value=true};
+        selectTrigger.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#FFFFFF")));
+        selectTrigger.Setters.Add(new Setter(Border.BorderBrushProperty,Brush("#AFBAFA")));
+        cardStyle.Triggers.Add(selectTrigger);
+        return (new Border{Child=grid,Style=cardStyle,CornerRadius=new CornerRadius(12),Padding=new Thickness(12),Margin=new Thickness(4,4,4,5),BorderThickness=new Thickness(1)},check,status);
+    }
+
+    private void BuildModules()
+    {
+        foreach (var module in new[]{
+            ("\uE71D","Phần mềm WinGet","Danh mục 13 ứng dụng","#4F46CF","#EAEAFF"),
+            ("\uE713","Windows cơ bản","Các thiết lập có xác nhận","#177FAF","#E2F3FC"),
+            ("\uE7F4","Thông tin thiết bị","Đọc cấu hình Windows","#2373B8","#E1F0FF"),
+            ("\uE74D","File tạm","Quét và dọn có kiểm soát","#087E68","#E1F8F0"),
+            ("\uE9D5","Checklist bàn giao","22 mục và xuất CSV","#138260","#E4F8F0"),
+            ("\uEDA2","Xem trước ổ đĩa","Không ghi phân vùng","#98641B","#FFF2DE")})
+        {
+            var panel=new DockPanel();
+            var tile=IconTile(module.Item1,module.Item4,module.Item5);
+            DockPanel.SetDock(tile,Dock.Left);
+            panel.Children.Add(tile);
+            var labels=new StackPanel{VerticalAlignment=VerticalAlignment.Center};
+            labels.Children.Add(new TextBlock{Text=module.Item2,FontWeight=FontWeights.SemiBold,FontSize=14});
+            labels.Children.Add(new TextBlock{Text=module.Item3,FontSize=12,Foreground=Brush("#64748B"),Margin=new Thickness(0,5,0,0)});
+            panel.Children.Add(labels);
+            ModulesPanel.Children.Add(new Border{Child=panel,Background=Brush("#F7F9FD"),CornerRadius=new CornerRadius(12),Padding=new Thickness(13),Margin=new Thickness(4),BorderBrush=Brush("#E0E7F1"),BorderThickness=new Thickness(1)});
+        }
     }
 
     private void UpdateSummary()
@@ -108,6 +228,9 @@ public partial class MainWindow : Window
         PackageCount.Text=$"Đã chọn {packages} / {_packages.Count} ứng dụng";
         ChecklistProgressText.Text=$"{checks} / {_checks.Count} mục đạt";
         ChecklistProgress.Value=_checks.Count==0?0:100d*checks/_checks.Count;
+        OverviewCheckProgress.Value=ChecklistProgress.Value;
+        OverviewPackageProgress.Value=PackageSelectionProgress.Value=_packages.Count==0?0:100d*packages/_packages.Count;
+        OverviewOperationProgress.Value=OperationSelectionProgress.Value=_operations.Count==0?0:100d*ops/_operations.Count;
     }
 
     private async Task LoadChecklistAsync()
@@ -204,7 +327,10 @@ public partial class MainWindow : Window
     {
         _isRunning=true;_stopRequested=false;SetBusy(true);Navigation.SelectedIndex=0;ExecutionList.Items.Clear();
         int total=packages.Length+operations.Length,finished=0,success=0,failed=0,skipped=0,review=0;
-        RunProgress.Value=0;RunProgressText.Text=$"0 / {total}";
+        RunProgress.Value=0;RunProgressText.Text=$"0 / {total} tác vụ đã xử lý";
+        RunPercent.Text="0%"; RunPhaseText.Text="Đang thực hiện"; RunCurrentTask.Text="Đang chuẩn bị hàng đợi...";
+        RunSuccess.Text=RunError.Text=RunSkipped.Text=RunReview.Text="0";
+        RunProgress.Foreground=Brush("#4659DD");
         try
         {
             bool winget=packages.Length==0||await _installer.IsAvailableAsync();
@@ -212,47 +338,74 @@ public partial class MainWindow : Window
             {
                 if(_stopRequested)break;
                 StatusText.Text=$"Đang xử lý {package.Name}...";
-                AddLog("Đang xử lý: "+package.Name);
+                RunCurrentTask.Text="Đang cài / xác minh: "+package.Name;
+                var row=_packages.First(x=>x.Package.Id==package.Id);row.State.Text="Đang xử lý";
+                AddLog("Đang xử lý: "+package.Name,"#4659DD","\uE895");
                 TaskResult result=winget?await _installer.InstallAsync(package):TaskResult.Skip("WinGet không khả dụng.");
-                var row=_packages.First(x=>x.Package.Id==package.Id);row.State.Text=result.State==TaskState.Succeeded?"Đã cài":StateLabel(result.State);
+                row.State.Text=result.State==TaskState.Succeeded?"Đã cài":StateLabel(result.State);
                 Record(package.Id,package.Name,result);
             }
             foreach(var op in operations)
             {
                 if(_stopRequested)break;
-                StatusText.Text="Đang thiết lập "+op.Title+"...";AddLog("Đang thiết lập: "+op.Title);
+                StatusText.Text="Đang thiết lập "+op.Title+"...";
+                RunCurrentTask.Text="Đang thiết lập: "+op.Title;
+                var row=_operations.First(x=>x.Operation.Id==op.Id);row.State.Text="Đang xử lý";
+                AddLog("Đang thiết lập: "+op.Title,"#4659DD","\uE895");
                 var result=await Task.Run(()=>_windows.ExecuteAsync(op));
-                _operations.First(x=>x.Operation.Id==op.Id).State.Text=StateLabel(result.State);
+                row.State.Text=StateLabel(result.State);
                 Record(op.Id,op.Title,result);
             }
         }
-        catch(Exception ex){AddLog("Dừng do lỗi: "+ex.Message);failed++;}
+        catch(Exception ex){AddLog("Dừng do lỗi: "+ex.Message,"#B34449","\uE783");RunPhaseText.Text="Lỗi phiên chạy";RunCurrentTask.Text="Đã dừng do lỗi; xem nhật ký";}
         finally
         {
             _isRunning=false;SetBusy(false);
-            RunProgressText.Text=$"{finished}/{total} · {success} đạt · {failed} lỗi · {skipped} bỏ qua · {review} cần kiểm tra";
+            RunProgressText.Text=$"{finished} / {total} tác vụ đã xử lý";
+            if (RunPhaseText.Text!="Lỗi phiên chạy")
+            {
+                RunPhaseText.Text=_stopRequested?"Đã dừng":failed+review>0?"Cần kiểm tra":skipped>0?"Có mục bỏ qua":"Đã xử lý";
+                RunCurrentTask.Text=_stopRequested?"Dừng an toàn sau tác vụ hiện tại":"Phiên thiết lập kết thúc · xem nhật ký";
+            }
+            RunProgress.Foreground=Brush(_stopRequested||failed+review>0||RunPhaseText.Text=="Lỗi phiên chạy"?"#C98A31":skipped>0?"#65768C":"#17A47B");
             StatusText.Text=_stopRequested?$"Đã dừng sau tác vụ hiện tại. {finished}/{total} đã xử lý.":"Phiên thiết lập kết thúc. Xem nhật ký và các mục cần kiểm tra.";
         }
         void Record(string id,string name,TaskResult result)
         {
             finished++;
             switch(result.State){case TaskState.Succeeded:success++;break;case TaskState.Failed:failed++;break;case TaskState.Skipped:skipped++;break;case TaskState.Attention:review++;break;}
-            RunProgress.Value=100d*finished/total;RunProgressText.Text=$"{finished} / {total} · {name}";
-            AddLog($"{StateLabel(result.State)} · {name} · {result.Message}");
+            RunProgress.Value=100d*finished/total;RunPercent.Text=$"{RunProgress.Value:0}%";
+            RunProgressText.Text=$"{finished} / {total} tác vụ đã xử lý";
+            RunSuccess.Text=success.ToString();RunError.Text=failed.ToString();RunSkipped.Text=skipped.ToString();RunReview.Text=review.ToString();
+            var (ink,glyph)=result.State switch
+            {
+                TaskState.Succeeded=>("#138260","\uE73E"),
+                TaskState.Failed=>("#B34449","\uE783"),
+                TaskState.Attention=>("#925A13","\uE7BA"),
+                _=>("#526883","\uE72A")
+            };
+            AddLog($"{StateLabel(result.State)} · {name} · {result.Message}",ink,glyph);
             try{LocalPaths.Log($"{id}: {result.State}");}catch{}
         }
     }
 
     private static string StateLabel(TaskState state)=>state switch
     {TaskState.Succeeded=>"Thành công",TaskState.Skipped=>"Bỏ qua",TaskState.Attention=>"Cần kiểm tra",_=>"Lỗi"};
-    private void AddLog(string text)
+    private void AddLog(string text,string color="#526883",string glyph="\uE8A5")
     {
-        var item=new TextBlock{Text=$"{DateTime.Now:HH:mm:ss}  {text}",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(6,4,6,4)};
+        var row=new DockPanel{Margin=new Thickness(5,5,5,5),LastChildFill=true};
+        var icon=Glyph(glyph,color,16);icon.Margin=new Thickness(0,3,9,0);icon.VerticalAlignment=VerticalAlignment.Top;
+        DockPanel.SetDock(icon,Dock.Left);row.Children.Add(icon);
+        var labels=new StackPanel();
+        labels.Children.Add(new TextBlock{Text=DateTime.Now.ToString("HH:mm:ss"),Foreground=Brush("#64748B"),FontSize=10});
+        labels.Children.Add(new TextBlock{Text=text,Foreground=Brush(color),TextWrapping=TextWrapping.Wrap,FontSize=12,Margin=new Thickness(0,2,0,0)});
+        row.Children.Add(labels);
+        var item=new ListBoxItem{Content=row,HorizontalContentAlignment=HorizontalAlignment.Stretch,Padding=new Thickness(4)};
         ExecutionList.Items.Add(item);ExecutionList.ScrollIntoView(item);
     }
     private void Stop_Click(object sender,RoutedEventArgs e)
     {
-        _stopRequested=true;StopButton.IsEnabled=false;StatusText.Text="Sẽ dừng khi tác vụ hiện tại hoàn tất. Không ngắt trình cài.";
+        _stopRequested=true;StopButton.IsEnabled=false;RunPhaseText.Text="Đang dừng";StatusText.Text="Sẽ dừng khi tác vụ hiện tại hoàn tất. Không ngắt trình cài.";
     }
 
     private async void ReadDisk_Click(object sender,RoutedEventArgs e)
@@ -261,7 +414,18 @@ public partial class MainWindow : Window
         try
         {
             var values=await Task.Run(()=>_disk.Volumes());
-            VolumesText.Text=values.Count==0?"Không tìm thấy ổ cục bộ sẵn sàng.":string.Join("\n",values.Select(x=>$"{x.Letter}  {x.Label}  ·  {FormatSize(x.FreeBytes)} trống / {FormatSize(x.SizeBytes)}  ({x.FileSystem})"));
+            VolumesText.Text=values.Count==0?"Không tìm thấy ổ cục bộ sẵn sàng.":$"{values.Count} ổ cục bộ sẵn sàng";
+            VolumePanel.Children.Clear();
+            foreach(var volume in values)
+            {
+                var title=new TextBlock{Text=$"{volume.Letter}  {volume.Label} · {volume.FileSystem}",FontWeight=FontWeights.SemiBold,FontSize=14};
+                var detail=new TextBlock{Text=$"{FormatSize(volume.FreeBytes)} trống / {FormatSize(volume.SizeBytes)}",FontSize=12,Foreground=Brush("#64748B"),Margin=new Thickness(0,4,0,6)};
+                double used=volume.SizeBytes>0?Math.Clamp(100d*(volume.SizeBytes-volume.FreeBytes)/volume.SizeBytes,0,100):0;
+                var bar=new ProgressBar{Minimum=0,Maximum=100,Value=used,Height=10,Foreground=Brush(used>90?"#D38B38":"#4659DD")};
+                var labels=new StackPanel();labels.Children.Add(title);labels.Children.Add(detail);labels.Children.Add(bar);
+                var panel=new DockPanel();var tile=IconTile("\uEDA2","#177FAF","#E2F3FC");DockPanel.SetDock(tile,Dock.Left);panel.Children.Add(tile);panel.Children.Add(labels);
+                VolumePanel.Children.Add(new Border{Child=panel,Padding=new Thickness(12),Margin=new Thickness(0,0,0,8),Background=Brush("#F7F9FD"),CornerRadius=new CornerRadius(10)});
+            }
             BitLockerText.Text="BitLocker C: "+await DiskService.EncryptionStatusAsync();
             StatusText.Text="Đã đọc thông tin ổ đĩa. Không thay đổi dữ liệu.";
         }catch(Exception ex){StatusText.Text="Không đọc được: "+ex.Message;}
@@ -270,6 +434,7 @@ public partial class MainWindow : Window
     private async void PreviewDisk_Click(object sender,RoutedEventArgs e)
     {
         if(_busy)return;
+        PartitionVisual.Visibility=Visibility.Collapsed;
         if(!int.TryParse(PartitionInput.Text,out int size)){PartitionPreview.Text="Nhập dung lượng D bằng số nguyên GiB.";return;}
         SetBusy(true);StatusText.Text="Đang kiểm tra giới hạn phân vùng...";
         try
@@ -278,6 +443,9 @@ public partial class MainWindow : Window
             if(!disk.Eligible){PartitionPreview.Text="Không thể lập phương án: "+disk.Reason;return;}
             var plan=DiskService.Preview(disk,size);
             PartitionPreview.Text=$"Hiện tại C: {FormatSize(disk.CurrentBytes)}, trống {FormatSize(disk.FreeBytes)}\nDự kiến C: {FormatSize(plan.NewCBytes)} · D: {FormatSize(plan.NewDBytes)}\nBản thử nghiệm không ghi phân vùng.";
+            PreviewCColumn.Width=new GridLength(plan.NewCBytes/(double)disk.CurrentBytes,GridUnitType.Star);
+            PreviewDColumn.Width=new GridLength(plan.NewDBytes/(double)disk.CurrentBytes,GridUnitType.Star);
+            PartitionVisual.Visibility=Visibility.Visible;
         }
         catch(Exception ex){PartitionPreview.Text=ex.Message;}
         finally{StatusText.Text="Hoàn tất xem trước. Không có thay đổi phân vùng.";SetBusy(false);}
@@ -387,6 +555,7 @@ public partial class MainWindow : Window
     private void SetBusy(bool busy)
     {
         _busy=busy;
+        StatusDot.Fill=Brush(busy?"#5064EB":"#17A47B");
         foreach(var button in new[]{RunAllButton,InstallSelectedButton,ApplyOperationsButton,ReadDeviceButton,CheckPackagesButton,ReadDiskButton,PreviewDiskButton,RenameButton,McAfeeButton,ScanCleanupButton,CleanButton,SaveChecklistButton})button.IsEnabled=!busy;
         AdminButton.IsEnabled=!busy&&!_admin;
         StopButton.IsEnabled=busy&&_isRunning&&!_stopRequested;

@@ -1,95 +1,247 @@
 <Window x:Class="LamMotCham.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Làm 1 Chạm • Laptop Setup" Width="1260" Height="820" MinWidth="940" MinHeight="650"
-        WindowStartupLocation="CenterScreen" Background="#F2F5FA" FontFamily="Segoe UI">
+        Title="Làm 1 Chạm • Laptop Setup" Width="1330" Height="900" MinWidth="1040" MinHeight="650"
+        WindowStartupLocation="CenterScreen" Background="#F3F6FB" FontFamily="Segoe UI">
     <Window.Resources>
-        <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#182B46"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+        <SolidColorBrush x:Key="Primary" Color="#4659DD"/>
+        <SolidColorBrush x:Key="TextMain" Color="#17263E"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="Glyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+        </Style>
         <Style TargetType="Button">
-            <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#2868E8"/>
-            <Setter Property="Padding" Value="16,10"/><Setter Property="Margin" Value="0,0,8,8"/>
-            <Setter Property="BorderThickness" Value="0"/><Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Foreground" Value="#2354A8"/><Setter Property="Background" Value="#E7EFFC"/>
-        </Style>
-        <Style x:Key="PageHeading" TargetType="TextBlock"><Setter Property="FontSize" Value="25"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,5"/></Style>
-        <Style x:Key="SubHeading" TargetType="TextBlock"><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,11"/></Style>
-        <Style x:Key="MutedText" TargetType="TextBlock"><Setter Property="Foreground" Value="#65768C"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,0,0,10"/></Style>
-        <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="13"/><Setter Property="Padding" Value="19"/><Setter Property="Margin" Value="0,0,0,14"/><Setter Property="BorderBrush" Value="#E3EAF4"/><Setter Property="BorderThickness" Value="1"/></Style>
-        <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#24364C"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="0,0,0,9"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
-        <Style TargetType="TextBox"><Setter Property="Padding" Value="9,7"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="0,0,0,10"/><Setter Property="BorderBrush" Value="#A8B7CC"/></Style>
-        <Style x:Key="NavItemStyle" TargetType="ListBoxItem">
-            <Setter Property="Foreground" Value="#D6E2F8"/>
-            <Setter Property="Padding" Value="13,12"/><Setter Property="Margin" Value="0,3"/>
-            <Setter Property="FontSize" Value="14"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#4659DD"/>
+            <Setter Property="Padding" Value="15,10"/><Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/><Setter Property="MinHeight" Value="39"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Template"><Setter.Value>
-                <ControlTemplate TargetType="ListBoxItem"><Border x:Name="navBorder" Background="Transparent" CornerRadius="7" Padding="{TemplateBinding Padding}">
-                    <ContentPresenter VerticalAlignment="Center"/>
-                </Border><ControlTemplate.Triggers>
-                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="navBorder" Property="Background" Value="#316BE3"/><Setter Property="Foreground" Value="White"/></Trigger>
-                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="navBorder" Property="Background" Value="#25466F"/></Trigger>
-                    <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions><Setter TargetName="navBorder" Property="Background" Value="#3B76EE"/></MultiTrigger>
-                </ControlTemplate.Triggers></ControlTemplate>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Opacity" Value="0.86"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Opacity" Value="0.70"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#8196F9"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="surface" Property="Opacity" Value="0.43"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
             </Setter.Value></Setter>
         </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Foreground" Value="#3548AE"/><Setter Property="Background" Value="#EEF1FF"/>
+            <Setter Property="BorderBrush" Value="#DDE3FC"/>
+        </Style>
+        <Style x:Key="PageHeading" TargetType="TextBlock"><Setter Property="FontSize" Value="28"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Margin" Value="0,0,0,5"/></Style>
+        <Style x:Key="SubHeading" TargetType="TextBlock"><Setter Property="FontSize" Value="17"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+        <Style x:Key="MutedText" TargetType="TextBlock"><Setter Property="Foreground" Value="#64748B"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,0,0,13"/></Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="16"/><Setter Property="Padding" Value="19"/>
+            <Setter Property="Margin" Value="0,0,0,14"/><Setter Property="BorderBrush" Value="#E1E7F0"/><Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style x:Key="IconTile" TargetType="Border">
+            <Setter Property="Width" Value="43"/><Setter Property="Height" Value="43"/><Setter Property="CornerRadius" Value="13"/><Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
+        <Style x:Key="MetricNumber" TargetType="TextBlock"><Setter Property="FontSize" Value="31"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Margin" Value="0,10,0,2"/></Style>
+        <Style x:Key="MetricLabel" TargetType="TextBlock"><Setter Property="Foreground" Value="#64748B"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,0,0,10"/></Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#24364C"/><Setter Property="FontSize" Value="14"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,0,9"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border x:Name="box" Width="20" Height="20" CornerRadius="6" BorderThickness="1.5" BorderBrush="#AAB8D0" Background="White" VerticalAlignment="Center" Margin="0,0,11,0">
+                            <Path x:Name="tick" Data="M 3,9 L 7,13 L 15,5" Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
+                        </Border>
+                        <ContentPresenter Grid.Column="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="#4659DD"/><Setter TargetName="box" Property="BorderBrush" Value="#4659DD"/><Setter TargetName="tick" Property="Visibility" Value="Visible"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="#6576E9"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="#0F172A"/><Setter TargetName="box" Property="BorderThickness" Value="2.5"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value="0.50"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+        <Style TargetType="TextBox"><Setter Property="Padding" Value="12,9"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="0,5,0,12"/><Setter Property="BorderBrush" Value="#B9C6DA"/></Style>
+        <Style TargetType="ProgressBar">
+            <Setter Property="Height" Value="10"/><Setter Property="Background" Value="#E9EDF6"/>
+            <Setter Property="Foreground" Value="#5064EB"/><Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid ClipToBounds="True">
+                        <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="6"/>
+                        <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="6" HorizontalAlignment="Left"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+        <Style x:Key="NavItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#B9C9E8"/><Setter Property="Padding" Value="11,12"/><Setter Property="Margin" Value="0,3"/>
+            <Setter Property="FontSize" Value="13"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="navBorder" Background="Transparent" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border x:Name="activeRail" Visibility="Collapsed" Background="#9EABFF" CornerRadius="2" Margin="-11,-1,0,-1"/>
+                            <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="navBorder" Property="Background" Value="#354DA4"/><Setter Property="Foreground" Value="White"/><Setter TargetName="activeRail" Property="Visibility" Value="Visible"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="navBorder" Property="Background" Value="#25365B"/></Trigger>
+                        <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions><Setter TargetName="navBorder" Property="Background" Value="#435CBD"/></MultiTrigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="navBorder" Property="BorderBrush" Value="#9EABFF"/><Setter TargetName="navBorder" Property="BorderThickness" Value="1"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+        <Style x:Key="NavGlyph" TargetType="TextBlock" BasedOn="{StaticResource Glyph}"><Setter Property="Width" Value="25"/><Setter Property="FontSize" Value="18"/><Setter Property="Margin" Value="0,0,9,0"/><Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/></Style>
+        <Style x:Key="NavLabel" TargetType="TextBlock"><Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
         <Style x:Key="PagesStyle" TargetType="TabControl">
-            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabControl">
-                <ContentPresenter ContentSource="SelectedContent"/>
-            </ControlTemplate></Setter.Value></Setter>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabControl"><ContentPresenter ContentSource="SelectedContent"/></ControlTemplate></Setter.Value></Setter>
         </Style>
     </Window.Resources>
     <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="224"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-        <Border Background="#122746" Padding="15,20">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Padding="17,24">
+            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.8,1"><GradientStop Color="#101B36" Offset="0"/><GradientStop Color="#162B51" Offset="1"/></LinearGradientBrush></Border.Background>
             <DockPanel LastChildFill="True">
-                <StackPanel DockPanel.Dock="Top" Margin="3,0,3,21">
-                    <StackPanel Orientation="Horizontal"><Border Width="38" Height="38" Background="#3779F5" CornerRadius="10"><TextBlock Text="ϟ" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="Làm 1 Chạm" Foreground="White" FontSize="21" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
-                    <TextBlock Text="LAPTOP SETUP" Foreground="#A1B7D9" FontSize="11" Margin="1,12,0,0" FontWeight="SemiBold"/>
+                <StackPanel DockPanel.Dock="Top" Margin="3,0,3,26">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="43" Height="43" CornerRadius="13" Background="#5F73F4">
+                            <TextBlock Text="&#xE945;" Style="{StaticResource Glyph}" FontSize="25" Foreground="White"/>
+                        </Border>
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Làm 1 Chạm" Foreground="White" FontSize="20" FontWeight="Bold"/>
+                            <TextBlock Text="LAPTOP SETUP" Foreground="#9EB2D6" FontSize="10" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="KHÔNG GIAN KỸ THUẬT" Foreground="#849BBB" FontSize="10" Margin="2,27,0,0" FontWeight="SemiBold"/>
                 </StackPanel>
-                <StackPanel DockPanel.Dock="Bottom" Margin="3,20,0,0">
-                    <TextBlock Text="Phiên bản thử nghiệm 0.2.0" Foreground="#A3B6D3" FontSize="11" Margin="0,0,0,8"/>
-                    <TextBlock x:Name="AdminStatus" Text="Đang kiểm tra quyền..." Foreground="#B7D4FA" FontSize="12"/>
-                </StackPanel>
-                <ListBox x:Name="Navigation" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource NavItemStyle}" SelectionChanged="Navigation_Changed">
-                    <ListBoxItem Content="⌂  Tổng quan"/>
-                    <ListBoxItem Content="▦  Phần mềm"/>
-                    <ListBoxItem Content="⚙  Tối ưu Windows"/>
-                    <ListBoxItem Content="▤  Ổ đĩa &amp; tài khoản"/>
-                    <ListBoxItem Content="◇  Dọn dẹp &amp; hiệu năng"/>
-                    <ListBoxItem Content="✓  Kiểm tra &amp; bàn giao"/>
-                    <ListBoxItem Content="↻  Mô-đun &amp; cập nhật"/>
+                <Border DockPanel.Dock="Bottom" Background="#24385D" CornerRadius="13" Padding="13" Margin="0,17,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal"><Ellipse Width="8" Height="8" Fill="#54D6B4" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="Làm 1 Chạm · Preview" Foreground="White" FontSize="12" FontWeight="SemiBold"/></StackPanel>
+                        <TextBlock x:Name="AdminStatus" Text="Đang kiểm tra quyền..." Foreground="#B7D4FA" FontSize="12" Margin="0,9,0,5"/>
+                        <TextBlock Text="Phiên bản 0.3.0" Foreground="#9FB1CF" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <ListBox x:Name="Navigation" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource NavItemStyle}" SelectionChanged="Navigation_Changed"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBoxItem><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE80F;" Style="{StaticResource NavGlyph}"/><TextBlock Text="Tổng quan" Style="{StaticResource NavLabel}"/></StackPanel></ListBoxItem>
+                    <ListBoxItem><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE71D;" Style="{StaticResource NavGlyph}"/><TextBlock Text="Phần mềm" Style="{StaticResource NavLabel}"/></StackPanel></ListBoxItem>
+                    <ListBoxItem><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource NavGlyph}"/><TextBlock Text="Tối ưu Windows" Style="{StaticResource NavLabel}"/></StackPanel></ListBoxItem>
+                    <ListBoxItem><StackPanel Orientation="Horizontal"><TextBlock Text="&#xEDA2;" Style="{StaticResource NavGlyph}"/><TextBlock Text="Ổ đĩa &amp; tài khoản" Style="{StaticResource NavLabel}"/></StackPanel></ListBoxItem>
+                    <ListBoxItem><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE74D;" Style="{StaticResource NavGlyph}"/><TextBlock Text="Dọn dẹp &amp; hiệu năng" Style="{StaticResource NavLabel}"/></StackPanel></ListBoxItem>
+                    <ListBoxItem><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D5;" Style="{StaticResource NavGlyph}"/><TextBlock Text="Kiểm tra &amp; bàn giao" Style="{StaticResource NavLabel}"/></StackPanel></ListBoxItem>
+                    <ListBoxItem><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE895;" Style="{StaticResource NavGlyph}"/><TextBlock Text="Mô-đun &amp; cập nhật" Style="{StaticResource NavLabel}"/></StackPanel></ListBoxItem>
                 </ListBox>
             </DockPanel>
         </Border>
         <Grid Grid.Column="1">
-            <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-            <Border Background="White" BorderBrush="#E2E9F2" BorderThickness="0,0,0,1" Padding="24,0">
+            <Grid.RowDefinitions><RowDefinition Height="78"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="25,0">
                 <DockPanel LastChildFill="True">
                     <Button x:Name="AdminButton" Content="Mở với quyền quản trị" Style="{StaticResource SecondaryButton}" Click="Admin_Click" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                    <TextBlock x:Name="PageTitle" Text="Tổng quan" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="PageTitle" Text="Tổng quan" FontSize="23" FontWeight="Bold"/>
+                        <TextBlock Text="Trình thiết lập laptop Windows" FontSize="12" Foreground="#64748B" Margin="0,3,0,0"/>
+                    </StackPanel>
                 </DockPanel>
             </Border>
             <TabControl x:Name="Pages" Grid.Row="1" Style="{StaticResource PagesStyle}" SelectedIndex="0">
                 <TabItem>
-                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
-                        <Border CornerRadius="14" Padding="22" Margin="0,0,0,15">
-                            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1555D5" Offset="0"/><GradientStop Color="#6D92FA" Offset="1"/></LinearGradientBrush></Border.Background>
-                            <StackPanel><TextBlock Text="MỘT CHẠM, SẴN SÀNG SỬ DỤNG" Foreground="White" FontSize="24" FontWeight="SemiBold"/><TextBlock Text="Cài ứng dụng đã chọn, thiết lập Windows và kiểm tra bàn giao từ cùng một cửa sổ." Foreground="#E8EFFF" FontSize="14" Margin="0,8,0,16"/>
-                                <WrapPanel><Button x:Name="RunAllButton" Content="Bắt đầu thiết lập" Background="White" Foreground="#2356BF" Click="RunAll_Click"/><Button x:Name="StopButton" Content="Dừng sau tác vụ hiện tại" Background="#1A47A7" Click="Stop_Click" IsEnabled="False"/></WrapPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="25,22,25,22">
+                        <Border CornerRadius="19" Padding="24,22" Margin="0,0,0,17" ClipToBounds="True">
+                            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#26358C" Offset="0"/><GradientStop Color="#4059D8" Offset="0.52"/><GradientStop Color="#677CF3" Offset="1"/></LinearGradientBrush></Border.Background>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="175"/></Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <Border Background="#36FFFFFF" CornerRadius="6" Padding="9,5" HorizontalAlignment="Left" Margin="0,0,0,10">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE73E;" Style="{StaticResource Glyph}" FontSize="12" Foreground="#E4FFF6" Margin="0,0,6,0"/><TextBlock Text="QUY TRÌNH THIẾT LẬP" Foreground="White" FontSize="10" FontWeight="SemiBold"/></StackPanel>
+                                    </Border>
+                                    <TextBlock Text="Một chạm, sẵn sàng sử dụng." Foreground="White" FontSize="29" FontWeight="Bold"/>
+                                    <TextBlock Text="Cài ứng dụng, tối ưu Windows và kiểm tra bàn giao theo từng bước." Foreground="#E1E8FF" FontSize="14" Margin="0,8,0,16"/>
+                                    <WrapPanel>
+                                        <Button x:Name="RunAllButton" Background="White" Foreground="#354AC9" Click="RunAll_Click">
+                                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE768;" Style="{StaticResource Glyph}" Foreground="#354AC9" FontSize="14" Margin="0,0,8,0"/><TextBlock Text="Bắt đầu thiết lập" Foreground="#354AC9"/></StackPanel>
+                                        </Button>
+                                        <Button x:Name="StopButton" Content="Dừng sau tác vụ hiện tại" Background="#3749A5" BorderBrush="#7590FF" Click="Stop_Click" IsEnabled="False"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                                <Grid Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="155" Height="145">
+                                    <Ellipse Width="143" Height="143" Stroke="#35FFFFFF" StrokeThickness="1"/>
+                                    <Ellipse Width="118" Height="118" Stroke="#54FFFFFF" StrokeThickness="1"/>
+                                    <Border Width="91" Height="91" CornerRadius="26" Background="#28FFFFFF" BorderBrush="#70FFFFFF" BorderThickness="1">
+                                        <TextBlock Text="&#xE7F4;" Style="{StaticResource Glyph}" FontSize="51" Foreground="White"/>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Grid Margin="0,0,0,17"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Card}" Margin="0,0,8,0"><StackPanel>
+                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="#EAEAFF"><TextBlock Text="&#xE71D;" Style="{StaticResource Glyph}" Foreground="#5B50DD"/></Border>
+                                <TextBlock x:Name="SummaryPackages" Text="0" Style="{StaticResource MetricNumber}" Foreground="#4F46CF"/><TextBlock Text="Phần mềm đã chọn" Style="{StaticResource MetricLabel}"/>
+                                <ProgressBar x:Name="OverviewPackageProgress" Height="7" Foreground="#6558E4"/>
+                            </StackPanel></Border>
+                            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="5,0"><StackPanel>
+                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="#DEF2FF"><TextBlock Text="&#xE713;" Style="{StaticResource Glyph}" Foreground="#147DB2"/></Border>
+                                <TextBlock x:Name="SummaryOperations" Text="0" Style="{StaticResource MetricNumber}" Foreground="#147DB2"/><TextBlock Text="Thiết lập Windows" Style="{StaticResource MetricLabel}"/>
+                                <ProgressBar x:Name="OverviewOperationProgress" Height="7" Foreground="#188CB8"/>
+                            </StackPanel></Border>
+                            <Border Grid.Column="2" Style="{StaticResource Card}" Margin="8,0,0,0"><StackPanel>
+                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="#DCF8EF"><TextBlock Text="&#xE9D5;" Style="{StaticResource Glyph}" Foreground="#138260"/></Border>
+                                <TextBlock x:Name="SummaryChecks" Text="0/22" Style="{StaticResource MetricNumber}" Foreground="#138260"/><TextBlock Text="Mục bàn giao đạt" Style="{StaticResource MetricLabel}"/>
+                                <ProgressBar x:Name="OverviewCheckProgress" Height="7" Foreground="#17A47B"/>
+                            </StackPanel></Border>
+                        </Grid>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,16">
+                                    <Border Style="{StaticResource IconTile}" Background="#EEF0FF" DockPanel.Dock="Left" Margin="0,0,12,0"><TextBlock Text="&#xE9D9;" Style="{StaticResource Glyph}" Foreground="#4659DD"/></Border>
+                                    <Border DockPanel.Dock="Right" Background="#EEF0FF" CornerRadius="7" Padding="10,6" VerticalAlignment="Top"><TextBlock x:Name="RunPhaseText" Text="Sẵn sàng" Foreground="#4659DD" FontWeight="SemiBold" FontSize="12"/></Border>
+                                    <StackPanel VerticalAlignment="Center"><TextBlock Text="Tiến trình thiết lập" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="RunCurrentTask" Text="Chọn Bắt đầu thiết lập để chạy hàng đợi" Foreground="#64748B" FontSize="12" Margin="0,3,0,0"/></StackPanel>
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,9">
+                                    <TextBlock x:Name="RunPercent" DockPanel.Dock="Right" Text="0%" FontSize="26" FontWeight="Bold" Foreground="#4659DD" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="RunProgressText" Text="Chưa bắt đầu" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                </DockPanel>
+                                <ProgressBar x:Name="RunProgress" Minimum="0" Maximum="100" Height="13" Value="0" Foreground="#4659DD" Margin="0,0,0,16"/>
+                                <UniformGrid Columns="4" Margin="0,0,0,4">
+                                    <Border Background="#E5F8F0" CornerRadius="9" Padding="10" Margin="0,0,5,0"><StackPanel><TextBlock x:Name="RunSuccess" Text="0" FontWeight="Bold" FontSize="19" Foreground="#137E58"/><TextBlock Text="Thành công" Foreground="#137E58" FontSize="11"/></StackPanel></Border>
+                                    <Border Background="#FFF0F0" CornerRadius="9" Padding="10" Margin="5,0"><StackPanel><TextBlock x:Name="RunError" Text="0" FontWeight="Bold" FontSize="19" Foreground="#B34449"/><TextBlock Text="Lỗi" Foreground="#B34449" FontSize="11"/></StackPanel></Border>
+                                    <Border Background="#EAF0F8" CornerRadius="9" Padding="10" Margin="5,0"><StackPanel><TextBlock x:Name="RunSkipped" Text="0" FontWeight="Bold" FontSize="19" Foreground="#526883"/><TextBlock Text="Bỏ qua" Foreground="#526883" FontSize="11"/></StackPanel></Border>
+                                    <Border Background="#FFF3DA" CornerRadius="9" Padding="10" Margin="5,0,0,0"><StackPanel><TextBlock x:Name="RunReview" Text="0" FontWeight="Bold" FontSize="19" Foreground="#925A13"/><TextBlock Text="Cần kiểm tra" Foreground="#925A13" FontSize="11"/></StackPanel></Border>
+                                </UniformGrid>
+                                <TextBlock Text="Tiến trình theo số tác vụ đã xử lý; không ngắt cưỡng bức trình cài." Style="{StaticResource MutedText}" Margin="0,10,0,0"/>
                             </StackPanel>
                         </Border>
-                        <Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-                            <Border Style="{StaticResource Card}" Margin="0,0,7,0"><StackPanel><TextBlock x:Name="SummaryPackages" Text="0" FontSize="25" FontWeight="SemiBold" Foreground="#2668E3"/><TextBlock Text="Phần mềm đã chọn" Foreground="#65768C"/></StackPanel></Border>
-                            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="7,0"><StackPanel><TextBlock x:Name="SummaryOperations" Text="0" FontSize="25" FontWeight="SemiBold" Foreground="#2668E3"/><TextBlock Text="Thiết lập Windows" Foreground="#65768C"/></StackPanel></Border>
-                            <Border Grid.Column="2" Style="{StaticResource Card}" Margin="7,0,0,0"><StackPanel><TextBlock x:Name="SummaryChecks" Text="0/22" FontSize="25" FontWeight="SemiBold" Foreground="#2668E3"/><TextBlock Text="Mục bàn giao đạt" Foreground="#65768C"/></StackPanel></Border>
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Card}" Margin="0,0,8,14"><StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Border Style="{StaticResource IconTile}" Background="#E1F0FF" Margin="0,0,12,0"><TextBlock Text="&#xE7F4;" Style="{StaticResource Glyph}" Foreground="#2373B8"/></Border><TextBlock Text="Thông tin thiết bị" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                                <TextBlock x:Name="DeviceInfo" Text="Bấm đọc thông tin máy." Margin="0,0,0,13" FontSize="14" LineHeight="23"/>
+                                <Button x:Name="ReadDeviceButton" Content="Đọc thông tin máy" Click="ReadDevice_Click" HorizontalAlignment="Left" Style="{StaticResource SecondaryButton}"/>
+                            </StackPanel></Border>
+                            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,14"><StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Border Style="{StaticResource IconTile}" Background="#E4F8F2" Margin="0,0,12,0"><TextBlock Text="&#xE8A5;" Style="{StaticResource Glyph}" Foreground="#15836D"/></Border><TextBlock Text="Nhật ký phiên chạy" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+                                <ListBox x:Name="ExecutionList" Height="174" BorderThickness="0" Background="#F6F8FC" FontSize="12" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                                <TextBlock Text="Chia ổ không nằm trong tác vụ nhanh." Style="{StaticResource MutedText}" Margin="0,10,0,0"/>
+                            </StackPanel></Border>
                         </Grid>
-                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                            <Border Style="{StaticResource Card}" Margin="0,0,7,14"><StackPanel><TextBlock Text="Thông tin thiết bị" Style="{StaticResource SubHeading}"/><TextBlock x:Name="DeviceInfo" Text="Bấm đọc thông tin máy." Margin="0,0,0,13" FontSize="14"/><Button x:Name="ReadDeviceButton" Content="Đọc thông tin máy" Click="ReadDevice_Click" HorizontalAlignment="Left"/></StackPanel></Border>
-                            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="7,0,0,14"><StackPanel><TextBlock Text="Tiến trình thiết lập" Style="{StaticResource SubHeading}"/><TextBlock x:Name="RunProgressText" Text="Chưa bắt đầu" FontWeight="SemiBold" Margin="0,0,0,8"/><ProgressBar x:Name="RunProgress" Minimum="0" Maximum="100" Height="9" Value="0" Foreground="#316BE3" Margin="0,0,0,11"/><TextBlock Text="Chạy tuần tự, xác minh từng ứng dụng. Không ngắt cưỡng bức trình cài đang chạy." Style="{StaticResource MutedText}"/></StackPanel></Border>
-                        </Grid>
-                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Nhật ký phiên chạy" Style="{StaticResource SubHeading}"/><ListBox x:Name="ExecutionList" Height="168" BorderThickness="0" Background="#F8FAFD" FontSize="12" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/><TextBlock Text="Chỉ cài các phần mềm và thiết lập được chọn. Chia ổ không nằm trong tác vụ nhanh." Style="{StaticResource MutedText}" Margin="0,10,0,0"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
                 </TabItem>
                 <TabItem>
@@ -97,7 +249,7 @@
                         <TextBlock Text="Kho phần mềm" Style="{StaticResource PageHeading}"/><TextBlock Text="Nguồn WinGet theo ID gói chính xác. Bạn có thể chọn từng ứng dụng hoặc cài theo danh sách." Style="{StaticResource MutedText}"/>
                         <Border Style="{StaticResource Card}"><StackPanel><DockPanel><Button x:Name="InstallSelectedButton" Content="Cài các ứng dụng đã chọn" Click="InstallSelected_Click" DockPanel.Dock="Right"/><TextBlock x:Name="PackageCount" Text="Đã chọn 0" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
                             <WrapPanel><Button Content="Chọn mặc định" Style="{StaticResource SecondaryButton}" Click="SelectDefaults_Click"/><Button Content="Bỏ chọn tất cả" Style="{StaticResource SecondaryButton}" Click="ClearPackages_Click"/><Button x:Name="CheckPackagesButton" Content="Kiểm tra đã cài" Style="{StaticResource SecondaryButton}" Click="CheckPackages_Click"/></WrapPanel>
-                            <StackPanel x:Name="SoftwarePanel"/>
+                            <ProgressBar x:Name="PackageSelectionProgress" Margin="0,0,0,16" Foreground="#6558E4"/><UniformGrid x:Name="SoftwarePanel" Columns="2"/>
                         </StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Microsoft Office" Style="{StaticResource SubHeading}"/><TextBlock Text="Office/Microsoft 365 yêu cầu giấy phép hợp lệ. Không cung cấp kích hoạt trái phép." Style="{StaticResource MutedText}"/><Button Content="Mở trang Microsoft 365" Tag="https://www.microsoft.com/microsoft-365" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
@@ -105,7 +257,7 @@
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
                         <TextBlock Text="Tối ưu Windows" Style="{StaticResource PageHeading}"/><TextBlock Text="Thiết lập có thể chạy lại. Các mục nhạy cảm được mở qua Cài đặt Windows thay vì tắt bảo mật." Style="{StaticResource MutedText}"/>
-                        <Border Style="{StaticResource Card}"><StackPanel><DockPanel><Button x:Name="ApplyOperationsButton" Content="Áp dụng mục đã chọn" Click="ApplyOperations_Click" DockPanel.Dock="Right"/><TextBlock Text="Cấu hình an toàn" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel><StackPanel x:Name="OperationsPanel"/></StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><DockPanel><Button x:Name="ApplyOperationsButton" Content="Áp dụng mục đã chọn" Click="ApplyOperations_Click" DockPanel.Dock="Right"/><TextBlock Text="Cấu hình an toàn" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel><ProgressBar x:Name="OperationSelectionProgress" Margin="0,9,0,10" Foreground="#188CB8"/><StackPanel x:Name="OperationsPanel"/></StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Cập nhật, hiển thị và bảo mật" Style="{StaticResource SubHeading}"/><TextBlock Text="Các tính năng phụ thuộc Windows, driver hoặc có rủi ro bảo mật được thực hiện thủ công có kiểm soát." Style="{StaticResource MutedText}"/><WrapPanel>
                             <Button Content="Windows Update" Tag="ms-settings:windowsupdate" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}"/>
                             <Button Content="Thông báo" Tag="ms-settings:notifications" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}"/>
@@ -121,8 +273,8 @@
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
                         <TextBlock Text="Ổ đĩa &amp; tài khoản" Style="{StaticResource PageHeading}"/>
-                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Dung lượng ổ đĩa" Style="{StaticResource SubHeading}"/><TextBlock x:Name="VolumesText" Text="Chưa đọc dung lượng ổ." Margin="0,0,0,10" FontSize="14"/><Button x:Name="ReadDiskButton" Content="Đọc ổ đĩa / BitLocker" Click="ReadDisk_Click" HorizontalAlignment="Left"/><TextBlock x:Name="BitLockerText" Text="BitLocker: chưa kiểm tra" FontWeight="SemiBold"/><Button Content="Quản lý khóa khôi phục" Tag="https://account.microsoft.com/devices/recoverykey" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,10,0,0"/></StackPanel></Border>
-                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Chia ổ C/D • xem trước" Style="{StaticResource SubHeading}"/><TextBlock Text="Bản thử nghiệm chỉ kiểm tra và tính phương án. Chưa cho phép ghi phân vùng cho đến khi kiểm thử VM hoàn tất. Không tự tắt BitLocker." Style="{StaticResource MutedText}"/><TextBlock Text="Dung lượng ổ D mới (GiB)" FontWeight="SemiBold"/><TextBox x:Name="PartitionInput" Text="100" Width="150" HorizontalAlignment="Left"/><Button x:Name="PreviewDiskButton" Content="Xem trước phân vùng" Click="PreviewDisk_Click" HorizontalAlignment="Left"/><TextBlock x:Name="PartitionPreview" Text="Chưa có phương án." Foreground="#35548D" FontSize="14"/></StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Dung lượng ổ đĩa" Style="{StaticResource SubHeading}"/><TextBlock x:Name="VolumesText" Text="Chưa đọc dung lượng ổ." Margin="0,0,0,10" FontSize="14"/><StackPanel x:Name="VolumePanel" Margin="0,0,0,12"/><Button x:Name="ReadDiskButton" Content="Đọc ổ đĩa / BitLocker" Click="ReadDisk_Click" HorizontalAlignment="Left"/><TextBlock x:Name="BitLockerText" Text="BitLocker: chưa kiểm tra" FontWeight="SemiBold"/><Button Content="Quản lý khóa khôi phục" Tag="https://account.microsoft.com/devices/recoverykey" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,10,0,0"/></StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Chia ổ C/D • xem trước" Style="{StaticResource SubHeading}"/><TextBlock Text="Bản thử nghiệm chỉ kiểm tra và tính phương án. Chưa cho phép ghi phân vùng cho đến khi kiểm thử VM hoàn tất. Không tự tắt BitLocker." Style="{StaticResource MutedText}"/><TextBlock Text="Dung lượng ổ D mới (GiB)" FontWeight="SemiBold"/><TextBox x:Name="PartitionInput" Text="100" Width="150" HorizontalAlignment="Left"/><Button x:Name="PreviewDiskButton" Content="Xem trước phân vùng" Click="PreviewDisk_Click" HorizontalAlignment="Left"/><TextBlock x:Name="PartitionPreview" Text="Chưa có phương án." Foreground="#35548D" FontSize="14"/><Grid x:Name="PartitionVisual" Margin="0,15,0,0" Height="37" Visibility="Collapsed"><Grid.ColumnDefinitions><ColumnDefinition x:Name="PreviewCColumn"/><ColumnDefinition x:Name="PreviewDColumn"/></Grid.ColumnDefinitions><Border Background="#4659DD" CornerRadius="8,0,0,8"><TextBlock Text="C:" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><Border Grid.Column="1" Background="#19A58B" CornerRadius="0,8,8,0"><TextBlock Text="D:" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border></Grid></StackPanel></Border>
                         <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Tài khoản Windows" Style="{StaticResource SubHeading}"/><TextBlock x:Name="AccountText" Text="Đang đọc..." Margin="0,0,0,12"/><Button Content="Quản lý tài khoản" Tag="ms-settings:accounts" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"/><TextBlock Text="Tên máy mới (tối đa 15 ký tự)" FontWeight="SemiBold"/><TextBox x:Name="ComputerNameInput" Width="250" HorizontalAlignment="Left"/><Button x:Name="RenameButton" Content="Đổi tên máy" Click="Rename_Click" HorizontalAlignment="Left"/><TextBlock Text="Cần quyền quản trị và khởi động lại để hoàn tất. Không tự khởi động lại máy." Style="{StaticResource MutedText}"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
                 </TabItem>
@@ -136,19 +288,19 @@
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
                         <TextBlock Text="Kiểm tra &amp; bàn giao" Style="{StaticResource PageHeading}"/><TextBlock Text="Kỹ thuật viên đánh dấu thủ công sau khi trực tiếp kiểm tra. Không tự kết luận phần cứng đạt." Style="{StaticResource MutedText}"/>
-                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock x:Name="ChecklistProgressText" Text="0 / 22 mục đạt" FontSize="23" FontWeight="SemiBold" Foreground="#2868E8"/><ProgressBar x:Name="ChecklistProgress" Height="9" Margin="0,12,0,15" Minimum="0" Maximum="100" Foreground="#317BE6"/><WrapPanel><Button x:Name="SaveChecklistButton" Content="Lưu checklist" Click="SaveChecklist_Click"/><Button Content="Xuất CSV" Style="{StaticResource SecondaryButton}" Click="ExportChecklist_Click"/></WrapPanel><StackPanel x:Name="ChecklistPanel"/></StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock x:Name="ChecklistProgressText" Text="0 / 22 mục đạt" FontSize="23" FontWeight="SemiBold" Foreground="#2868E8"/><ProgressBar x:Name="ChecklistProgress" Height="13" Margin="0,12,0,15" Minimum="0" Maximum="100" Foreground="#17A47B"/><WrapPanel><Button x:Name="SaveChecklistButton" Content="Lưu checklist" Click="SaveChecklist_Click"/><Button Content="Xuất CSV" Style="{StaticResource SecondaryButton}" Click="ExportChecklist_Click"/></WrapPanel><StackPanel x:Name="ChecklistPanel"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
                 </TabItem>
                 <TabItem>
                     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24,21,24,20">
                         <TextBlock Text="Mô-đun &amp; cập nhật" Style="{StaticResource PageHeading}"/>
-                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Ứng dụng v0.2.0 • thử nghiệm" Style="{StaticResource SubHeading}"/><TextBlock Text="Tải phiên bản mới từ GitHub Releases. Bản này chưa tự cập nhật hoặc tự chạy tệp tải về." Style="{StaticResource MutedText}"/><WrapPanel><Button Content="Kiểm tra bản phát hành" Tag="https://github.com/dunglang05-jpg/lam1cham2/releases" Click="OpenLink_Click"/><Button Content="Mở mã nguồn" Tag="https://github.com/dunglang05-jpg/lam1cham2" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}"/><Button Content="Mở thư mục nhật ký" Click="OpenLogs_Click" Style="{StaticResource SecondaryButton}"/></WrapPanel></StackPanel></Border>
-                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Trạng thái mô-đun" Style="{StaticResource SubHeading}"/><TextBlock Text="Phần mềm WinGet · Windows cơ bản · Đọc thông tin thiết bị · Quét dọn file tạm · Checklist &amp; CSV · Xem trước ổ đĩa" Margin="0,0,0,12"/><TextBlock Text="Chưa mở: ghi phân vùng, tự gỡ McAfee, tự cập nhật ứng dụng, tài khoản và cấp phép Pro." Foreground="#A06412"/></StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Ứng dụng v0.3.0 • thử nghiệm" Style="{StaticResource SubHeading}"/><TextBlock Text="Tải phiên bản mới từ GitHub Releases. Bản này chưa tự cập nhật hoặc tự chạy tệp tải về." Style="{StaticResource MutedText}"/><WrapPanel><Button Content="Kiểm tra bản phát hành" Tag="https://github.com/dunglang05-jpg/lam1cham2/releases" Click="OpenLink_Click"/><Button Content="Mở mã nguồn" Tag="https://github.com/dunglang05-jpg/lam1cham2" Click="OpenLink_Click" Style="{StaticResource SecondaryButton}"/><Button Content="Mở thư mục nhật ký" Click="OpenLogs_Click" Style="{StaticResource SecondaryButton}"/></WrapPanel></StackPanel></Border>
+                        <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Trạng thái mô-đun" Style="{StaticResource SubHeading}"/><UniformGrid x:Name="ModulesPanel" Columns="2" Margin="0,0,0,12"/><TextBlock Text="Chưa mở: ghi phân vùng, tự gỡ McAfee, tự cập nhật ứng dụng, tài khoản và cấp phép Pro." Foreground="#A06412"/></StackPanel></Border>
                     </StackPanel></ScrollViewer>
                 </TabItem>
             </TabControl>
-            <Border Grid.Row="2" Background="#E9EFF8" Padding="24,11" BorderBrush="#DDE6F2" BorderThickness="0,1,0,0">
-                <TextBlock x:Name="StatusText" Text="Sẵn sàng. Chọn thao tác ở thanh bên." Foreground="#345276" FontSize="12"/>
+            <Border Grid.Row="2" Background="#FFFFFF" Padding="25,12" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0">
+                <DockPanel><Ellipse x:Name="StatusDot" Width="9" Height="9" Fill="#17A47B" Margin="0,0,9,0" DockPanel.Dock="Left" VerticalAlignment="Center"/><TextBlock x:Name="StatusText" Text="Sẵn sàng. Chọn thao tác ở thanh bên." Foreground="#345276" FontSize="12"/></DockPanel>
             </Border>
         </Grid>
     </Grid>
