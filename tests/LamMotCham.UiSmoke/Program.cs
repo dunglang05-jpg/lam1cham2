@@ -23,13 +23,30 @@ internal static class Program
             if(!value)throw new InvalidOperationException(message);
             Console.WriteLine("PASS: "+message);
         }
-        Check(Get<UniformGrid>("SoftwarePanel").Children.Count==13,"Software cards match 13-package catalog");
-        Check(Get<StackPanel>("OperationsPanel").Children.Count==9,"Nine operation cards");
+        IEnumerable<FrameworkElement> Descendants(FrameworkElement element)
+        {
+            yield return element;
+            IEnumerable<FrameworkElement> children=element switch{
+                Panel panel=>panel.Children.OfType<FrameworkElement>(),
+                Decorator decorator when decorator.Child is FrameworkElement child=>new[]{child},
+                ContentControl control when control.Content is FrameworkElement content=>new[]{content},
+                _=>Array.Empty<FrameworkElement>()
+            };
+            foreach(var child in children)
+                foreach(var nested in Descendants(child)) yield return nested;
+        }
+        var software=Get<StackPanel>("SoftwarePanel");
+        Check(software.Children.Count==6,"Six separate software category frames");
+        Check(Descendants(software).OfType<CheckBox>().Count()==13,"Software cards match 13-package catalog");
+        Check(Descendants(software).OfType<Image>().Count()==11,"Eleven offline brand-art resources successfully decoded");
+        Check(Descendants(Get<StackPanel>("OperationsPanel")).OfType<CheckBox>().Count()==9,"Nine grouped operation cards");
         Check(Get<UniformGrid>("ModulesPanel").Children.Count==6,"Six module cards");
+        Check(Get<UniformGrid>("FeaturePanel").Children.Count==6,"Overview feature checklist: six linked groups");
+        Check(Get<WrapPanel>("SelectedIconsPanel").Children.Count==8,"Default selection shows eight icons");
         Check(Get<ProgressBar>("RunProgress").Value==0 && Get<TextBlock>("RunPercent").Text=="0%","Initial progress is zero, not fabricated");
         var checks=Get<StackPanel>("ChecklistPanel");
-        var row=checks.Children.OfType<Border>().First();
-        var check=((Grid)row.Child).Children.OfType<CheckBox>().Single();
+        Check(checks.Children.Count==2 && Descendants(checks).OfType<CheckBox>().Count()==22,"Two checklist frames contain all 22 items");
+        var check=Descendants(checks).OfType<CheckBox>().First();
         check.IsChecked=true;
         Check(Get<TextBlock>("SummaryChecks").Text=="1/22","Checking item updates overview");
         Check(Math.Abs(Get<ProgressBar>("OverviewCheckProgress").Value-100d/22)<.01,"Checklist percentage updates");
@@ -41,6 +58,12 @@ internal static class Program
         Get<TextBox>("ComputerNameInput").Text="LAPTOP-DEMO";
         var navigation=Get<ListBox>("Navigation");
         var pages=Get<TabControl>("Pages");
+        ((Button)Get<UniformGrid>("FeaturePanel").Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(pages.SelectedIndex==1,"Feature card navigates to its screen");
+        var package=Descendants(software).OfType<CheckBox>().First();
+        package.IsChecked=false;
+        Check(Get<WrapPanel>("SelectedIconsPanel").Children.Count==7 && Get<TextBlock>("SummaryPackages").Text=="7","Brand strip follows selection");
+        package.IsChecked=true;
         foreach(var index in Enumerable.Range(0,7))
         {
             navigation.SelectedIndex=index;

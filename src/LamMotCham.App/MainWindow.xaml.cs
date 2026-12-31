@@ -4,9 +4,11 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Automation;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using LamMotCham.Application;
 using LamMotCham.Domain;
@@ -39,6 +41,7 @@ public partial class MainWindow : Window
         if (_admin) AdminButton.Content = "Đang có quyền quản trị";
         BuildPanels();
         BuildModules();
+        BuildFeatureChecklist();
         Navigation.SelectedIndex = 0;
         UpdateSummary();
         ShowDevice(_deviceInfo.Capture());
@@ -54,39 +57,147 @@ public partial class MainWindow : Window
 
     private void BuildPanels()
     {
-        foreach (var p in WingetInstaller.Catalog)
+        foreach (var group in WingetInstaller.Catalog.GroupBy(p=>p.Category))
         {
-            var icon = PackageIcon(p.Id);
-            var row = CreateChoice(p.Name, p.Category + " · " + p.Description, p.DefaultSelected, "Chưa kiểm tra", icon.Glyph, icon.Foreground, icon.Background, true);
-            _packages.Add((p,row.Check,row.State));
-            row.Check.Checked += (_, _) => UpdateSummary();
-            row.Check.Unchecked += (_, _) => UpdateSummary();
-            SoftwarePanel.Children.Add(row.Root);
+            var (color,pale,glyph)=CategoryStyle(group.Key);
+            var grid=new UniformGrid { Columns=2 };
+            SoftwarePanel.Children.Add(SectionFrame(group.Key,$"{group.Count()} ứng dụng",glyph,color,pale,grid));
+            foreach (var p in group)
+            {
+                var icon=PackageIcon(p.Id);
+                var row=CreateChoice(p.Name,p.Description,p.DefaultSelected,"Chưa kiểm tra",icon.Glyph,icon.Foreground,icon.Background,true,BrandIcon(p.Id),p.Id);
+                _packages.Add((p,row.Check,row.State));
+                row.Check.Checked += (_, _) => UpdateSummary();
+                row.Check.Unchecked += (_, _) => UpdateSummary();
+                grid.Children.Add(row.Root);
+            }
         }
-        foreach (var op in WindowsOperations.Catalog)
+        foreach(var group in WindowsOperations.Catalog.GroupBy(op=>op.Id switch {
+            "timezone" or "timesync" => "Ngày giờ & khu vực",
+            "desktop" or "extensions" or "explorer" or "taskbar" or "office-shortcuts" => "Giao diện & trải nghiệm",
+            _ => "Quyền riêng tư & hiệu năng"
+        }))
         {
-            var row = CreateChoice(op.Title, op.Description + (op.RequiresAdmin ? " · Cần quyền quản trị" : ""),op.DefaultSelected,"Sẵn sàng", OperationIcon(op.Id), "#177FAF", "#E2F3FC");
-            _operations.Add((op,row.Check,row.State));
-            row.Check.Checked += (_, _) => UpdateSummary();
-            row.Check.Unchecked += (_, _) => UpdateSummary();
-            OperationsPanel.Children.Add(row.Root);
+            var (ink,pale,glyph)=group.Key switch {
+                "Ngày giờ & khu vực" => ("#106CA7","#E0F2FE","\uE823"),
+                "Giao diện & trải nghiệm" => ("#5F49BF","#F0EAFF","\uE7F4"),
+                _ => ("#117F68","#DEF7EB","\uEA18")
+            };
+            var panel=new StackPanel();
+            OperationsPanel.Children.Add(SectionFrame(group.Key,$"{group.Count()} thiết lập",glyph,ink,pale,panel));
+            foreach (var op in group)
+            {
+                var row=CreateChoice(op.Title,op.Description+(op.RequiresAdmin ? " · Cần quyền quản trị" : ""),op.DefaultSelected,"Sẵn sàng",OperationIcon(op.Id),ink,pale);
+                _operations.Add((op,row.Check,row.State));
+                row.Check.Checked += (_, _) => UpdateSummary();
+                row.Check.Unchecked += (_, _) => UpdateSummary();
+                panel.Children.Add(row.Root);
+            }
         }
         foreach (var item in CleanupService.Catalog)
         {
-            var row=CreateChoice(item.Title,item.NeedsAdmin?"Cần quyền quản trị · tệp tạm hơn 24 giờ":"Tệp tạm hơn 24 giờ",item.Id=="user-temp","Chưa quét", "\uE74D", "#087E68", "#E1F8F0");
+            var row=CreateChoice(item.Title,item.NeedsAdmin?"Cần quyền quản trị · tệp tạm hơn 24 giờ":"Tệp tạm hơn 24 giờ",item.Id=="user-temp","Chưa quét","\uE74D","#087E68","#D8F4EA");
             _cleanupItems.Add((item,row.Check,row.State));
             CleanupPanel.Children.Add(row.Root);
         }
-        int i=0;
-        foreach (var item in DefaultChecklist.Items)
+        foreach (var group in DefaultChecklist.Items.Select((item,i)=>(item,i)).GroupBy(x=>x.i<10))
         {
-            if (i==0 || i==10) ChecklistPanel.Children.Add(new TextBlock{Text=i==0?"HỆ THỐNG":"PHẦN CỨNG & BÀN GIAO",FontWeight=FontWeights.SemiBold,Foreground=new SolidColorBrush(Color.FromRgb(55,102,178)),Margin=new Thickness(0,15,0,8)});
-            i++;
-            var row=CreateChoice(item.Title,item.Detail,false,"Chưa kiểm tra", ChecklistIcon(item.Id), "#138260", "#E4F8F0");
-            _checks.Add((item,row.Check));
-            row.Check.Checked += (_, _) => { row.State.Text = "Đạt"; UpdateSummary(); };
-            row.Check.Unchecked += (_, _) => { row.State.Text = "Chưa kiểm tra"; UpdateSummary(); };
-            ChecklistPanel.Children.Add(row.Root);
+            bool system=group.Key;
+            var content=new StackPanel();
+            var ink=system?"#156DA4":"#117F68";
+            var pale=system?"#DDF2FF":"#DDF7E8";
+            ChecklistPanel.Children.Add(SectionFrame(system?"Hệ thống Windows":"Phần cứng & bàn giao",$"{group.Count()} mục kiểm tra",system?"\uE7F4":"\uE9D5",ink,pale,content));
+            foreach(var entry in group)
+            {
+                var item=entry.item;
+                var row=CreateChoice(item.Title,item.Detail,false,"Chưa kiểm tra",ChecklistIcon(item.Id),ink,pale);
+                _checks.Add((item,row.Check));
+                row.Check.Checked += (_, _) => { row.State.Text="Đạt"; UpdateSummary(); };
+                row.Check.Unchecked += (_, _) => { row.State.Text="Chưa kiểm tra"; UpdateSummary(); };
+                content.Children.Add(row.Root);
+            }
+        }
+    }
+
+    private static (string Ink,string Pale,string Glyph) CategoryStyle(string category)=>category switch
+    {
+        "Trình duyệt"=>("#1958C8","#DBEAFF","\uE774"),
+        "PDF"=>("#A74932","#FBE5DE","\uE8A5"),
+        "Tiện ích"=>("#7144B7","#EFE4FF","\uE8B7"),
+        "Media"=>("#A36313","#FFF0D5","\uE768"),
+        "Liên lạc"=>("#087F90","#D9F6F8","\uE715"),
+        _=>("#137D63","#DBF6EA","\uE7F4")
+    };
+
+    private static Border SectionFrame(string title,string detail,string glyph,string ink,string pale,Panel content)
+    {
+        var header=new DockPanel{LastChildFill=true};
+        var icon=new Border{Width=31,Height=31,Background=Brush(ink),CornerRadius=new CornerRadius(8),Child=Glyph(glyph,"#FFFFFF",16),Margin=new Thickness(0,0,10,0)};
+        DockPanel.SetDock(icon,Dock.Left); header.Children.Add(icon);
+        var count=new TextBlock{Text=detail,Foreground=Brush(ink),FontSize=12,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(10,0,0,0)};
+        DockPanel.SetDock(count,Dock.Right); header.Children.Add(count);
+        header.Children.Add(new TextBlock{Text=title,FontSize=15,FontWeight=FontWeights.Bold,Foreground=Brush(ink),VerticalAlignment=VerticalAlignment.Center});
+        var stack=new StackPanel();
+        stack.Children.Add(new Border{Background=Brush(pale),CornerRadius=new CornerRadius(10,10,0,0),Padding=new Thickness(11,9,11,9),Child=header,BorderBrush=Brush("#C2CEDF"),BorderThickness=new Thickness(0,0,0,1)});
+        content.Margin=new Thickness(6);
+        stack.Children.Add(content);
+        return new Border{Child=stack,CornerRadius=new CornerRadius(11),BorderBrush=Brush("#B6C4D9"),BorderThickness=new Thickness(1.25),Background=Brush("#FFFFFF"),Margin=new Thickness(0,0,0,14)};
+    }
+
+    private static readonly Dictionary<string,ImageSource> BrandIcons=new(StringComparer.OrdinalIgnoreCase);
+    private static ImageSource? BrandIcon(string id)
+    {
+        if(BrandIcons.TryGetValue(id,out var cached)) return cached;
+        var file=id switch {
+            "Google.Chrome"=>"chrome","Brave.Brave"=>"brave","Foxit.FoxitReader"=>"foxit","Adobe.Acrobat.Reader.64-bit"=>"acrobat",
+            "SumatraPDF.SumatraPDF"=>"sumatra","UniKey.UniKey"=>"unikey","RARLab.WinRAR"=>"winrar","7zip.7zip"=>"sevenzip",
+            "VideoLAN.VLC"=>"vlc","Zoom.Zoom"=>"zoom","VNGCorp.Zalo"=>"zalo",_=>null
+        };
+        if(file is null)return null;
+        try
+        {
+            var bitmap=new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.UriSource=new Uri($"pack://application:,,,/LamMotCham;component/Assets/Apps/{file}.png",UriKind.Absolute);
+            bitmap.CacheOption=BitmapCacheOption.OnLoad;
+            bitmap.EndInit();bitmap.Freeze();
+            BrandIcons[id]=bitmap;return bitmap;
+        }
+        catch {return null;} // Identified glyph remains usable when an optional resource is unavailable.
+    }
+
+    private static FrameworkElement BrandVisual(string id,string glyph,string color,double size)
+    {
+        var src=BrandIcon(id);
+        if(src is not null)return new Image{Source=src,Width=size,Height=size,Stretch=Stretch.Uniform,VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Center};
+        var shortName=id switch {"CodecGuide.K-LiteCodecPack.Standard"=>"K-Lite","DucFabulous.UltraViewer"=>"UV",_=>null};
+        return shortName is null?Glyph(glyph,color,size*.55):new TextBlock{Text=shortName,Foreground=Brush(color),FontSize=size*.33,FontWeight=FontWeights.Bold,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
+    }
+
+    private void BuildFeatureChecklist()
+    {
+        foreach(var feature in new[]{
+            (Index:1,Title:"Cài phần mềm",Detail:"13 ứng dụng WinGet",Status:"Có sẵn",Glyph:"\uE71D",Ink:"#6142BA",Pale:"#F1EBFF"),
+            (Index:2,Title:"Tối ưu Windows",Detail:"9 thiết lập cơ bản",Status:"Có sẵn",Glyph:"\uE713",Ink:"#1175A5",Pale:"#E3F4FF"),
+            (Index:3,Title:"Ổ đĩa & tài khoản",Detail:"Chia ổ: chỉ xem trước",Status:"Một phần",Glyph:"\uEDA2",Ink:"#956016",Pale:"#FFF1D8"),
+            (Index:4,Title:"Dọn dẹp",Detail:"Quét + dọn file tạm",Status:"Có sẵn",Glyph:"\uE74D",Ink:"#0E896F",Pale:"#E2F8ED"),
+            (Index:5,Title:"Kiểm tra & bàn giao",Detail:"22 mục · xuất CSV",Status:"Có sẵn",Glyph:"\uE9D5",Ink:"#178052",Pale:"#E4F7E9"),
+            (Index:6,Title:"Mô-đun & cập nhật",Detail:"Tự cập nhật: chưa có",Status:"Một phần",Glyph:"\uE895",Ink:"#7561B7",Pale:"#F0ECFB")
+        })
+        {
+            var row=new DockPanel();
+            var tile=new Border{Width=35,Height=35,CornerRadius=new CornerRadius(9),Background=Brush(feature.Ink),Child=Glyph(feature.Glyph,"#FFFFFF",17),Margin=new Thickness(0,0,9,0),VerticalAlignment=VerticalAlignment.Top};
+            DockPanel.SetDock(tile,Dock.Left);row.Children.Add(tile);
+            var labels=new StackPanel();
+            labels.Children.Add(new TextBlock{Text=feature.Title,FontSize=13,FontWeight=FontWeights.Bold,Foreground=Brush("#172B45"),TextWrapping=TextWrapping.Wrap});
+            labels.Children.Add(new TextBlock{Text=feature.Detail,FontSize=11,Foreground=Brush("#52667E"),TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,4)});
+            labels.Children.Add(new TextBlock{Text=(feature.Status=="Có sẵn"?"✓ ":"◐ ")+feature.Status,FontSize=11,Foreground=Brush(feature.Status=="Có sẵn"?"#08784E":"#995E05"),FontWeight=FontWeights.SemiBold});
+            row.Children.Add(labels);
+            var b=new Button{Content=row,Background=Brush(feature.Pale),BorderBrush=Brush("#BACAE2"),BorderThickness=new Thickness(1.25),Margin=new Thickness(4),Padding=new Thickness(9),HorizontalContentAlignment=HorizontalAlignment.Stretch,VerticalContentAlignment=VerticalAlignment.Top,MinHeight=90};
+            var index=feature.Index;
+            b.Click+=(_,_)=>Navigation.SelectedIndex=index;
+            AutomationProperties.SetName(b,feature.Title+": "+feature.Status);
+            FeaturePanel.Children.Add(b);
         }
     }
 
@@ -146,7 +257,7 @@ public partial class MainWindow : Window
         _ => "\uE9D5"
     };
 
-    private static (Border Root, CheckBox Check, TextBlock State) CreateChoice(string title,string description,bool selected,string state,string glyph,string color,string pale,bool tileLayout=false)
+    private static (Border Root, CheckBox Check, TextBlock State) CreateChoice(string title,string description,bool selected,string state,string glyph,string color,string pale,bool tileLayout=false,ImageSource? brand=null,string? packageId=null)
     {
         Grid grid = new();
         grid.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
@@ -155,6 +266,11 @@ public partial class MainWindow : Window
         if(tileLayout)grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
         else grid.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
         var tile=IconTile(glyph,color,pale);
+        if(tileLayout)
+        {
+            tile.Width=58;tile.Height=58;tile.Background=Brush("#FFFFFF");tile.BorderThickness=new Thickness(1);tile.BorderBrush=Brush("#D2DCEB");tile.CornerRadius=new CornerRadius(12);
+            tile.Child=packageId is not null?BrandVisual(packageId,glyph,color,45):brand is not null?new Image{Source=brand,Width=45,Height=45,Stretch=Stretch.Uniform}:Glyph(glyph,color,27);
+        }
         if(tileLayout)Grid.SetRowSpan(tile,2);
         grid.Children.Add(tile);
         StackPanel content=new();
@@ -191,13 +307,13 @@ public partial class MainWindow : Window
         else {Grid.SetColumn(badge,2);badge.Margin=new Thickness(14,0,0,0);badge.VerticalAlignment=VerticalAlignment.Center;badge.MaxWidth=145;}
         grid.Children.Add(badge);
         var cardStyle=new Style(typeof(Border));
-        cardStyle.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#F9FBFE")));
-        cardStyle.Setters.Add(new Setter(Border.BorderBrushProperty,Brush("#E0E7F1")));
+        cardStyle.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#F4F7FC")));
+        cardStyle.Setters.Add(new Setter(Border.BorderBrushProperty,Brush("#CCD8EA")));
         var selectTrigger=new DataTrigger{Binding=new Binding(nameof(CheckBox.IsChecked)){Source=check},Value=true};
-        selectTrigger.Setters.Add(new Setter(Border.BackgroundProperty,Brush("#FFFFFF")));
-        selectTrigger.Setters.Add(new Setter(Border.BorderBrushProperty,Brush("#AFBAFA")));
+        selectTrigger.Setters.Add(new Setter(Border.BackgroundProperty,Brush(pale)));
+        selectTrigger.Setters.Add(new Setter(Border.BorderBrushProperty,Brush(color)));
         cardStyle.Triggers.Add(selectTrigger);
-        return (new Border{Child=grid,Style=cardStyle,CornerRadius=new CornerRadius(12),Padding=new Thickness(12),Margin=new Thickness(4,3,4,4),BorderThickness=new Thickness(1)},check,status);
+        return (new Border{Child=grid,Style=cardStyle,CornerRadius=new CornerRadius(12),Padding=new Thickness(12),Margin=new Thickness(4,3,4,4),BorderThickness=new Thickness(1.4)},check,status);
     }
 
     private void BuildModules()
@@ -218,7 +334,7 @@ public partial class MainWindow : Window
             labels.Children.Add(new TextBlock{Text=module.Item2,FontWeight=FontWeights.SemiBold,FontSize=14});
             labels.Children.Add(new TextBlock{Text=module.Item3,FontSize=12,Foreground=Brush("#64748B"),Margin=new Thickness(0,5,0,0)});
             panel.Children.Add(labels);
-            ModulesPanel.Children.Add(new Border{Child=panel,Background=Brush("#F7F9FD"),CornerRadius=new CornerRadius(12),Padding=new Thickness(13),Margin=new Thickness(4),BorderBrush=Brush("#E0E7F1"),BorderThickness=new Thickness(1)});
+            ModulesPanel.Children.Add(new Border{Child=panel,Background=Brush("#F7F9FD"),CornerRadius=new CornerRadius(12),Padding=new Thickness(13),Margin=new Thickness(4),BorderBrush=Brush("#CCD8EA"),BorderThickness=new Thickness(1)});
         }
     }
 
@@ -233,6 +349,16 @@ public partial class MainWindow : Window
         OverviewCheckProgress.Value=ChecklistProgress.Value;
         OverviewPackageProgress.Value=PackageSelectionProgress.Value=_packages.Count==0?0:100d*packages/_packages.Count;
         OverviewOperationProgress.Value=OperationSelectionProgress.Value=_operations.Count==0?0:100d*ops/_operations.Count;
+        SelectedIconsPanel.Children.Clear();
+        foreach(var entry in _packages.Where(x=>x.Check.IsChecked==true))
+        {
+            var icon=PackageIcon(entry.Package.Id);
+            var chip=new Border{Width=33,Height=33,CornerRadius=new CornerRadius(7),Background=Brush("#FFFFFF"),Margin=new Thickness(0,0,5,5),Child=BrandVisual(entry.Package.Id,icon.Glyph,icon.Foreground,26),ToolTip=entry.Package.Name};
+            AutomationProperties.SetName(chip,entry.Package.Name);
+            SelectedIconsPanel.Children.Add(chip);
+        }
+        if(packages==0)SelectedIconsPanel.Children.Add(new TextBlock{Text="Chưa chọn ứng dụng",Foreground=Brush("#FFFFFF"),FontSize=12});
+
     }
 
     private async Task LoadChecklistAsync()
