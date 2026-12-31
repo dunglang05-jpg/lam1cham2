@@ -1,5 +1,10 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Làm 1 Chạm - thiết lập laptop Windows nhanh"><meta name="color-scheme" content="dark"><title>Làm 1 Chạm · Một chạm, sẵn sàng bàn giao</title><style>html,body{margin:0;background:#080b16}</style></head><body>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Làm 1 Chạm - thiết lập laptop Windows nhanh"><meta name="color-scheme" content="dark"><title>Làm 1 Chạm · Một chạm, sẵn sàng bàn giao</title><style>html,body{margin:0;background:#080b16}#lc-premium .preview-tabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px 0 6px}
+#lc-premium .preview-tabs a{font-size:12px;line-height:1.2;color:#b7c6eb;border:1px solid #344568;background:#182847;padding:7px 10px;border-radius:8px;text-decoration:none;transition:background .2s,color .2s}
+#lc-premium .preview-tabs a[aria-current="true"]{color:white;background:#4266dc;border-color:#7091ef}
+#lc-premium .preview-tabs a:hover{background:#34549d;color:white}
+#lc-premium .preview-tabs a:focus-visible{outline:2px solid #a6c7ff;outline-offset:2px}
+</style></head><body>
 <style>
 #lc-premium{--night:#080b16;--paper:#f6f7fb;--ink:#182031;--accent:#6f66ff;--blue:#3b77ff;--muted:#9cabc5;--line:rgba(165,189,255,.15);font-family:Inter,Segoe UI,system-ui,sans-serif;box-sizing:border-box;width:100%;background:#090d19;color:#f7f8ff;position:relative;overflow:hidden;color-scheme:dark;font-size:14px;line-height:1.5}
 #lc-premium *{box-sizing:border-box}
@@ -170,9 +175,9 @@
 </header>
 <section class="hero" id="lc-home">
   <div class="container">
-    <div class="release-pill"><b></b> V0.3.1 PREVIEW · WINDOWS</div>
+    <div class="release-pill"><b></b> V0.4.0 PREVIEW · WINDOWS</div>
     <h1>Một chạm.<br><span>Sẵn sàng bàn giao.</span></h1>
-    <p class="intro">Một công cụ dành cho kỹ thuật viên laptop. Cài phần mềm, thiết lập Windows và bàn giao với giao diện nhiều màu sắc, icon trực quan và tiến trình theo kết quả thực.</p>
+    <p class="intro">Một công cụ dành cho kỹ thuật viên laptop. Cài phần mềm, thiết lập Windows và bàn giao với giao diện chia nhóm màu sắc, biểu tượng nhận diện ứng dụng và checklist thao tác trực quan.</p>
     <div class="actionline">
       <a class="download cursor-interaction" href="/download"><i class="site-icon" aria-hidden="true">↓</i>Tải Làm 1 Chạm</a>
       <a href="#lc-features" class="ghost cursor-interaction">Khám phá tính năng <i class="site-icon" aria-hidden="true">↘</i></a>
@@ -184,9 +189,9 @@
     </div>
     <div class="stage">
       <div class="device-frame">
-        <div class="desktop"><a href="/ui-overview.png" target="_blank" rel="noopener" aria-label="Mở ảnh giao diện Tổng quan"><img src="/ui-overview.png" alt="Ảnh render từ giao diện WPF Làm 1 Chạm v0.3.1: dashboard, thẻ màu và thanh tiến trình" width="1280" height="840" style="display:block;width:100%;height:auto"></a></div>
+        <div class="desktop"><a id="lc-ui-full" href="/ui-overview.png" target="_blank" rel="noopener" aria-label="Mở ảnh giao diện Tổng quan"><img id="lc-ui-photo" src="/ui-overview.png" alt="Ảnh render từ giao diện WPF Làm 1 Chạm v0.4.0: Tổng quan với khung chức năng, logo ứng dụng và thanh tiến trình" width="1280" height="840" style="display:block;width:100%;height:auto"></a></div>
       </div>
-      <span class="stage-caption">Ảnh giao diện bản v0.3.1 (dữ liệu máy mẫu) · <a href="/ui-software.png" target="_blank" rel="noopener" style="text-decoration:underline;color:#c6d0ff">Xem kho phần mềm</a></span>
+      <nav class="preview-tabs" aria-label="Xem các màn hình phần mềm"><a href="/ui-overview.png" data-preview="overview" target="_blank" rel="noopener" aria-current="true">Tổng quan</a><a href="/ui-software.png" data-preview="software" target="_blank" rel="noopener">Phần mềm</a><a href="/ui-windows.png" data-preview="windows" target="_blank" rel="noopener">Tối ưu Windows</a><a href="/ui-disk.png" data-preview="disk" target="_blank" rel="noopener">Ổ đĩa &amp; tài khoản</a><a href="/ui-cleanup.png" data-preview="cleanup" target="_blank" rel="noopener">Dọn dẹp</a><a href="/ui-checklist.png" data-preview="checklist" target="_blank" rel="noopener">Checklist bàn giao</a><a href="/ui-modules.png" data-preview="modules" target="_blank" rel="noopener">Mô-đun</a></nav><span class="stage-caption">Ảnh render giao diện Windows v0.4.0 (dữ liệu máy mẫu) · Bấm ảnh để phóng to.</span>
     </div>
   </div>
 </section>
@@ -232,13 +237,25 @@
   </div>
 </div></section>
 <section class="callout"><div class="container"><div class="callout-inner"><div><h2>Chuẩn bị laptop theo cách của bạn.</h2><p>Windows x64 · Bản thử nghiệm miễn phí · Không cần USB</p></div><a class="download cursor-interaction" href="/download"><i class="site-icon" aria-hidden="true">↓</i>Tải bản thử nghiệm</a></div></div></section>
-<footer class="footer"><div class="container foot-wrap"><span>© Làm 1 Chạm · Công cụ dành cho kỹ thuật viên</span><span>v0.3.1 Preview · <a href="/checksum">SHA-256</a> · EXE chưa ký số</span><a href="https://github.com/dunglang05-jpg/lam1cham2" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+<footer class="footer"><div class="container foot-wrap"><span>© Làm 1 Chạm · Công cụ dành cho kỹ thuật viên</span><span>v0.4.0 Preview · <a href="/checksum">SHA-256</a> · EXE chưa ký số</span><a href="https://github.com/dunglang05-jpg/lam1cham2" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
 </div>
 
 <script>
 (function(){
  const root=document.getElementById('lc-premium');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const preview=root.querySelector('#lc-ui-photo');
+ const full=root.querySelector('#lc-ui-full');
+ const previewLinks=Array.from(root.querySelectorAll('.preview-tabs a[data-preview]'));
+ previewLinks.forEach(link=>link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   preview.src=link.getAttribute('href');
+   preview.alt='Giao diện Windows Làm 1 Chạm v0.4.0 – '+link.textContent;
+   full.href=link.getAttribute('href');
+   full.setAttribute('aria-label','Mở ảnh giao diện '+link.textContent);
+   previewLinks.forEach(item=>item===link?item.setAttribute('aria-current','true'):item.removeAttribute('aria-current'));
+ }));
  // Smooth section navigation; preserve accessibility and avoid moving focus unnecessarily.
  const navLinks=Array.from(root.querySelectorAll('a[href^="#lc-"]'));
  navLinks.forEach(link=>link.addEventListener('click',event=>{
